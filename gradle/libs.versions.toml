@@ -1,0 +1,8 @@
+[versions]
+kotlin = "2.4.0"
+ktfmt = "0.63"
+spotless = "8.6.0"
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

@@ -1,0 +1,4 @@
+# With CRLF from a Windows checkout, gradlew fails in bash and generated files look out of date
+* text=auto eol=lf
+*.bat -text
+iso-currency-generator/data/*.xml -text
