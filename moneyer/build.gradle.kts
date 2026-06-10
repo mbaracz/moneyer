@@ -29,4 +29,11 @@ kotlin {
     watchosArm64()
     watchosDeviceArm64()
     watchosSimulatorArm64()
+
+    sourceSets { commonTest.dependencies { implementation(kotlin("test")) } }
+}
+
+// Without this, `check` skips targets that have no test task, such as iosArm64
+tasks.check {
+    dependsOn(kotlin.targets.map { target -> target.compilations.map { it.compileTaskProvider } })
 }
