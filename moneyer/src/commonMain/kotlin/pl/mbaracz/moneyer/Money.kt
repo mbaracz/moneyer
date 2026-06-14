@@ -87,6 +87,22 @@ internal constructor(
         Money(multiplyExact(minorUnits, factor), currency)
 
     /**
+     * Returns the amount multiplied by the fraction [numerator] / [denominator], so
+     * `net.multiply(23, 100, Rounding.HalfUp)` is 23% of `net` and `multiply(1, 3, rounding)` is a
+     * third.
+     *
+     * The result is computed exactly and rounded once, to a whole number of minor units.
+     *
+     * Either part of the fraction can be negative.
+     *
+     * @throws ArithmeticException if the rounded result does not fit, or if [rounding] is
+     *   [Rounding.Unnecessary] and the result is not exact
+     * @throws IllegalArgumentException if [denominator] is zero
+     */
+    public fun multiply(numerator: Long, denominator: Long, rounding: Rounding): Money<C> =
+        Money(multiplyByFraction(minorUnits, numerator, denominator, rounding), currency)
+
+    /**
      * Compares two amounts of one currency by their minor units.
      *
      * @throws IllegalArgumentException if the currencies are not equal
