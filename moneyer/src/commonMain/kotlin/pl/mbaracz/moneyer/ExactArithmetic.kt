@@ -57,7 +57,7 @@ internal fun multiplyByFraction(
  *
  * The remainder must be less than the divisor, and the divisor at most 2^63.
  */
-private inline fun roundToLong(
+internal inline fun roundToLong(
     negative: Boolean,
     quotient: ULong,
     remainder: ULong,
@@ -106,7 +106,7 @@ private fun productWrapped(a: Long, b: Long, product: Long): Boolean =
     // Long.MIN_VALUE / -1 wraps, so the division does not detect that pair
     (a == -1L && b == Long.MIN_VALUE) || (a != 0L && product / a != b)
 
-private fun magnitude(value: Long): ULong =
+internal fun magnitude(value: Long): ULong =
     if (value < 0) 0uL - value.toULong() else value.toULong()
 
 /** Returns the high 64 bits of the 128-bit product. */

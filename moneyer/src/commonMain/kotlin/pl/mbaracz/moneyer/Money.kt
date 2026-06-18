@@ -103,6 +103,22 @@ internal constructor(
         Money(multiplyByFraction(minorUnits, numerator, denominator, rounding), currency)
 
     /**
+     * Returns the amount multiplied by a decimal string, so `net.multiply("0.0825", rounding)` is
+     * 8.25% of `net`.
+     *
+     * The string is an optional minus sign, digits, and optionally a point followed by digits, of
+     * any length.
+     *
+     * The result is computed exactly and rounded once, to a whole number of minor units.
+     *
+     * @throws IllegalArgumentException if [factor] is malformed
+     * @throws ArithmeticException if the rounded result does not fit, or if [rounding] is
+     *   [Rounding.Unnecessary] and the result is not exact
+     */
+    public fun multiply(factor: String, rounding: Rounding): Money<C> =
+        Money(multiplyByDecimal(minorUnits, factor, rounding) { "$minorUnits * $factor" }, currency)
+
+    /**
      * Compares two amounts of one currency by their minor units.
      *
      * @throws IllegalArgumentException if the currencies are not equal
@@ -182,6 +198,45 @@ public fun <C : Currency<C>> Currency<C>.ofMinorUnits(minorUnits: Long): Money<C
     @Suppress("UNCHECKED_CAST")
     return Money(minorUnits, this as C)
 }
+
+/**
+ * Creates money from a decimal string, so `USD.parse("10.50", Rounding.Unnecessary)` is 10.50
+ * dollars.
+ *
+ * The string is an optional minus sign, digits, and optionally a point followed by digits. It can
+ * have more or fewer digits after the point than the currency has.
+ *
+ * The value is rounded once, to a whole number of minor units, and [Rounding.Unnecessary] accepts
+ * `10.0000` for USD and throws for `10.0050`.
+ *
+ * For a currency of unknown type, a `Currency<*>`, the money is untyped.
+ *
+ * @throws IllegalArgumentException if [amount] is malformed
+ * @throws ArithmeticException if the rounded amount does not fit, or if [rounding] is
+ *   [Rounding.Unnecessary] and the amount is not a whole number of minor units
+ */
+public fun <C : Currency<C>> Currency<C>.parse(amount: String, rounding: Rounding): Money<C> =
+    ofMinorUnits(
+        multiplyByDecimal(minorUnitsPerMajor(), amount, rounding) {
+            "$amount $code in minor units"
+        }
+    )
+
+/**
+ * Creates money from a decimal string as [parse] does, or returns `null` for every input that
+ * [parse] rejects.
+ */
+public fun <C : Currency<C>> Currency<C>.parseOrNull(
+    amount: String,
+    rounding: Rounding,
+): Money<C>? =
+    try {
+        parse(amount, rounding)
+    } catch (_: IllegalArgumentException) {
+        null
+    } catch (_: ArithmeticException) {
+        null
+    }
 
 private fun Currency<*>.minorUnitsPerMajor(): Long {
     var minorUnits = 1L

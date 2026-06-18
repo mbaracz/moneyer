@@ -14,7 +14,12 @@ kotlin {
             freeCompilerArgs.add("-Xjdk-release=1.8")
         }
     }
-    js { nodejs() }
+    js {
+        nodejs {
+            // The slowest property test can take longer than the default 2s
+            testTask { useMocha { timeout = "60s" } }
+        }
+    }
     wasmJs { nodejs() }
 
     linuxX64()
