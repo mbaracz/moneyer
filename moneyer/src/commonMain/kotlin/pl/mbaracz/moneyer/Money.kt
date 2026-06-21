@@ -119,6 +119,31 @@ internal constructor(
         Money(multiplyByDecimal(minorUnits, factor, rounding) { "$minorUnits * $factor" }, currency)
 
     /**
+     * Splits the amount in proportion to [weights], into shares that add up to it exactly.
+     *
+     * Every share starts as its exact proportion rounded toward zero. The minor units that are left
+     * go one each to the shares that lost the largest fraction, and on a tie the earlier share
+     * wins.
+     *
+     * A negative amount gives the shares of the positive one with the opposite sign, and a zero
+     * weight gives zero.
+     *
+     * | Amount  | Weights | Shares                 |
+     * |---------|---------|------------------------|
+     * | 100.00  | 1, 1, 1 | 33.34, 33.33, 33.33    |
+     * | -100.00 | 1, 1, 1 | -33.34, -33.33, -33.33 |
+     * | 0.05    | 3, 7    | 0.02, 0.03 (a tie)     |
+     * | 0.10    | 1, 2    | 0.03, 0.07             |
+     *
+     * @return one share for each weight, in the order of [weights]
+     * @throws IllegalArgumentException if [weights] is empty, has a negative weight or has only
+     *   zeros
+     * @throws ArithmeticException if the sum of [weights] does not fit in a [Long]
+     */
+    public fun allocate(weights: List<Long>): List<Money<C>> =
+        allocateByWeights(minorUnits, weights.toLongArray()).map { Money(it, currency) }
+
+    /**
      * Compares two amounts of one currency by their minor units.
      *
      * @throws IllegalArgumentException if the currencies are not equal

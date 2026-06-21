@@ -1,10 +1,12 @@
 package pl.mbaracz.moneyer
 
+import kotlin.math.abs
 import kotlin.random.Random
 
 private const val SEED = 20_261_227
 private const val CASES = 2_000
 private const val EDGE_CASE_RATE = 4
+private const val MAX_WEIGHTS = 6
 
 private val edgeCases =
     listOf(0, 1, -1, 2, -2, Long.MAX_VALUE, Long.MIN_VALUE, Long.MAX_VALUE - 1, Long.MIN_VALUE + 1)
@@ -35,3 +37,17 @@ fun Random.nextWideLong(): Long =
 /** Returns a number of random magnitude between -[limit] and [limit]. */
 // For Long.MAX_VALUE the divisor wraps to Long.MIN_VALUE, and the remainder is still in range
 fun Random.nextWideLong(limit: Long): Long = nextWideLong() % (limit + 1)
+
+/** Returns 1 to 6 weights of random magnitude, whose sum is positive and at most [maxSum]. */
+fun Random.nextWeights(maxSum: Long = Long.MAX_VALUE): List<Long> {
+    var left = maxSum
+    val weights =
+        List(nextInt(MAX_WEIGHTS) + 1) {
+            val weight = abs(nextWideLong(left))
+            left -= weight
+            weight
+        }
+
+    // Without the shuffle, the first weight would be the largest in most cases
+    return if (left == maxSum) weights.map { 1 } else weights.shuffled(this)
+}
