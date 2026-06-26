@@ -13,4 +13,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "moneyer-root"
 
-include(":moneyer")
+include(":moneyer", ":iso-currency-generator")
