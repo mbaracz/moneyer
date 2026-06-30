@@ -2,6 +2,7 @@ package pl.mbaracz.moneyer
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class IsoCurrenciesTest {
     @Test
@@ -24,5 +25,19 @@ class IsoCurrenciesTest {
     private fun assertShips(currency: Currency<*>, code: String, fractionDigits: Int) {
         assertEquals(code, currency.code)
         assertEquals(fractionDigits, currency.fractionDigits, code)
+        assertEquals(currency, isoCurrencies[code])
+    }
+
+    @Test
+    fun entriesWithoutFractionDigitsAreLeftOut() {
+        for (code in listOf("XAU", "XDR", "XTS", "XXX")) assertNull(isoCurrencies[code], code)
+    }
+
+    @Test
+    fun customCurrenciesJoinTheIsoSet() {
+        val currencies = isoCurrencies + CurrencySet(Points)
+
+        assertEquals(PLN, currencies["PLN"])
+        assertEquals(Points, currencies["PTS"])
     }
 }

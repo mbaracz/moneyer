@@ -2,7 +2,7 @@
 
 # ISO currencies
 
-The library ships 165 active ISO 4217 currencies and 10 withdrawn ones. The [source data](../iso-currency-generator/data/README.md) is checked in.
+The library ships 165 active ISO 4217 currencies and 10 withdrawn ones. `isoCurrencies` is the currency set with all of them. The [source data](../iso-currency-generator/data/README.md) is checked in.
 
 A currency is active when the current ISO list of active currencies has its code. The ISO list of withdrawn currencies also names codes that are still in use: SZL is on it because its country was renamed.
 

@@ -19,6 +19,8 @@ private const val DECIMAL_BASE = 10
  * one untyped amount keeps its currency. For two untyped amounts `a + b`, `a - b` and `a < b` do
  * not compile.
  *
+ * [asOrNull] narrows an untyped amount to typed money.
+ *
  * @property minorUnits the amount as a count of minor units, so 1050 for 10.50 dollars and 1050 for
  *   1050 yen. [ofMinorUnits] on the [currency] gives the money back.
  * @property currency the currency of the amount, a `Currency<*>` for untyped money
@@ -153,6 +155,14 @@ internal constructor(
         return minorUnits.compareTo(other.minorUnits)
     }
 
+    /**
+     * Returns the amount as typed money in [currency], or `null` if it is in a different currency.
+     *
+     * Currencies with one code and different fraction digits are different.
+     */
+    public fun <T : Currency<T>> asOrNull(currency: T): Money<T>? =
+        if (this.currency == currency) Money(minorUnits, currency) else null
+
     /** Returns `true` if the amount is zero. */
     public fun isZero(): Boolean = minorUnits == 0L
 
@@ -214,7 +224,7 @@ public operator fun <C : Currency<C>> C.invoke(majorUnits: Long): Money<C> =
 /**
  * Creates money from a count of minor units, so `USD.ofMinorUnits(1050)` is 10.50 dollars.
  *
- * For a currency of unknown type, a `Currency<*>`, the money is untyped.
+ * For a currency of unknown type, such as one found in a [CurrencySet], the money is untyped.
  */
 // Declared on Currency<C>, because an extension on C does not apply to Currency<*>
 public fun <C : Currency<C>> Currency<C>.ofMinorUnits(minorUnits: Long): Money<C> {
@@ -234,7 +244,7 @@ public fun <C : Currency<C>> Currency<C>.ofMinorUnits(minorUnits: Long): Money<C
  * The value is rounded once, to a whole number of minor units, and [Rounding.Unnecessary] accepts
  * `10.0000` for USD and throws for `10.0050`.
  *
- * For a currency of unknown type, a `Currency<*>`, the money is untyped.
+ * For a currency of unknown type, such as one found in a [CurrencySet], the money is untyped.
  *
  * @throws IllegalArgumentException if [amount] is malformed
  * @throws ArithmeticException if the rounded amount does not fit, or if [rounding] is
