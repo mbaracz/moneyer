@@ -1,5 +1,7 @@
 package pl.mbaracz.moneyer
 
+import kotlinx.serialization.Serializable
+
 // The largest power of ten that fits in a Long is 10^18
 private const val MAX_FRACTION_DIGITS = 18
 
@@ -21,6 +23,7 @@ private const val MAX_FRACTION_DIGITS = 18
  * @throws IllegalArgumentException if [code] is empty or contains whitespace, or if
  *   [fractionDigits] is outside 0 to 18
  */
+@Serializable(with = UntypedCurrencySerializer::class)
 public abstract class Currency<Self : Currency<Self>>(
     public val code: String,
     public val fractionDigits: Int,

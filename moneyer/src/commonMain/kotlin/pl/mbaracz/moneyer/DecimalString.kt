@@ -1,6 +1,6 @@
 package pl.mbaracz.moneyer
 
-private val DECIMAL = Regex("-?[0-9]+(\\.[0-9]+)?")
+internal val DECIMAL = Regex("-?[0-9]+(\\.[0-9]+)?")
 
 private const val DECIMAL_BASE = 10uL
 

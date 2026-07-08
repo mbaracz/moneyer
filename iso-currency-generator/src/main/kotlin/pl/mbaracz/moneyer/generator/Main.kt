@@ -26,6 +26,8 @@ private fun kotlinSource(data: IsoData): String = buildString {
 
         package pl.mbaracz.moneyer
 
+        import kotlinx.serialization.Serializable
+
         /**
          * Every ISO currency that the library ships, active or withdrawn.
          *
@@ -40,6 +42,15 @@ private fun kotlinSource(data: IsoData): String = buildString {
     for (currency in currencies) appendLine("        ${currency.code},")
     appendLine("    )")
 
+    appendLine(
+        """
+
+        // A generated serializer would be created in the static initializer of the object.
+        // The object would then fail to load on a JVM classpath without kotlinx-serialization
+        """
+            .trimIndent()
+    )
+
     for (currency in currencies) {
         appendLine()
         append(declaration(currency))
@@ -49,10 +60,13 @@ private fun kotlinSource(data: IsoData): String = buildString {
 private fun declaration(currency: IsoCurrency): String {
     val (code, name, digits, withdrawal) = currency
     val withdrawn = withdrawal?.let { " Withdrawn in ${it.month}." }.orEmpty()
+    val serializer = code.first() + code.drop(1).lowercase() + "Serializer"
 
     return """
         |/** $name, with $digits fraction digits.$withdrawn */
-        |public object $code : Currency<$code>("$code", $digits)
+        |@Serializable(with = $serializer::class) public object $code : Currency<$code>("$code", $digits)
+        |
+        |internal object $serializer : CurrencySerializer<$code>($code)
         |"""
         .trimMargin()
 }

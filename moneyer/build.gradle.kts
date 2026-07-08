@@ -1,6 +1,9 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-plugins { alias(libs.plugins.kotlin.multiplatform) }
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.kotlin.serialization)
+}
 
 kotlin {
     explicitApi()
@@ -35,7 +38,18 @@ kotlin {
     watchosDeviceArm64()
     watchosSimulatorArm64()
 
-    sourceSets { commonTest.dependencies { implementation(kotlin("test")) } }
+    sourceSets {
+        // Optional at runtime on the JVM.
+        // A klib needs its dependencies to link, so the other targets use `api`
+        commonMain.dependencies { compileOnly(libs.kotlinx.serialization.core) }
+        webMain.dependencies { api(libs.kotlinx.serialization.core) }
+        nativeMain.dependencies { api(libs.kotlinx.serialization.core) }
+
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.kotlinx.serialization.json)
+        }
+    }
 }
 
 // Without this, `check` skips targets that have no test task, such as iosArm64

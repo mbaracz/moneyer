@@ -1,5 +1,7 @@
 package pl.mbaracz.moneyer
 
+import kotlinx.serialization.Serializable
+
 private const val DECIMAL_BASE = 10
 
 /**
@@ -25,6 +27,7 @@ private const val DECIMAL_BASE = 10
  *   1050 yen. [ofMinorUnits] on the [currency] gives the money back.
  * @property currency the currency of the amount, a `Currency<*>` for untyped money
  */
+@Serializable(with = MoneySerializer::class)
 public class Money<C : Currency<C>>
 internal constructor(
     public val minorUnits: Long,
@@ -181,7 +184,7 @@ internal constructor(
         }
     }
 
-    private fun toDecimalString(): String {
+    internal fun toDecimalString(): String {
         val digits =
             minorUnits.toString().removePrefix("-").padStart(currency.fractionDigits + 1, '0')
         val sign = if (minorUnits < 0) "-" else ""

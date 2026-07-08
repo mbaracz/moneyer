@@ -2,6 +2,8 @@
 
 package pl.mbaracz.moneyer
 
+import kotlinx.serialization.Serializable
+
 /**
  * Every ISO currency that the library ships, active or withdrawn.
  *
@@ -186,527 +188,880 @@ public val isoCurrencies: CurrencySet =
         ZWL,
     )
 
+// A generated serializer would be created in the static initializer of the object.
+// The object would then fail to load on a JVM classpath without kotlinx-serialization
+
 /** UAE Dirham, with 2 fraction digits. */
-public object AED : Currency<AED>("AED", 2)
+@Serializable(with = AedSerializer::class) public object AED : Currency<AED>("AED", 2)
+
+internal object AedSerializer : CurrencySerializer<AED>(AED)
 
 /** Afghani, with 2 fraction digits. */
-public object AFN : Currency<AFN>("AFN", 2)
+@Serializable(with = AfnSerializer::class) public object AFN : Currency<AFN>("AFN", 2)
+
+internal object AfnSerializer : CurrencySerializer<AFN>(AFN)
 
 /** Lek, with 2 fraction digits. */
-public object ALL : Currency<ALL>("ALL", 2)
+@Serializable(with = AllSerializer::class) public object ALL : Currency<ALL>("ALL", 2)
+
+internal object AllSerializer : CurrencySerializer<ALL>(ALL)
 
 /** Armenian Dram, with 2 fraction digits. */
-public object AMD : Currency<AMD>("AMD", 2)
+@Serializable(with = AmdSerializer::class) public object AMD : Currency<AMD>("AMD", 2)
+
+internal object AmdSerializer : CurrencySerializer<AMD>(AMD)
 
 /** Netherlands Antillean Guilder, with 2 fraction digits. Withdrawn in 2025-03. */
-public object ANG : Currency<ANG>("ANG", 2)
+@Serializable(with = AngSerializer::class) public object ANG : Currency<ANG>("ANG", 2)
+
+internal object AngSerializer : CurrencySerializer<ANG>(ANG)
 
 /** Kwanza, with 2 fraction digits. */
-public object AOA : Currency<AOA>("AOA", 2)
+@Serializable(with = AoaSerializer::class) public object AOA : Currency<AOA>("AOA", 2)
+
+internal object AoaSerializer : CurrencySerializer<AOA>(AOA)
 
 /** Argentine Peso, with 2 fraction digits. */
-public object ARS : Currency<ARS>("ARS", 2)
+@Serializable(with = ArsSerializer::class) public object ARS : Currency<ARS>("ARS", 2)
+
+internal object ArsSerializer : CurrencySerializer<ARS>(ARS)
 
 /** Australian Dollar, with 2 fraction digits. */
-public object AUD : Currency<AUD>("AUD", 2)
+@Serializable(with = AudSerializer::class) public object AUD : Currency<AUD>("AUD", 2)
+
+internal object AudSerializer : CurrencySerializer<AUD>(AUD)
 
 /** Aruban Florin, with 2 fraction digits. */
-public object AWG : Currency<AWG>("AWG", 2)
+@Serializable(with = AwgSerializer::class) public object AWG : Currency<AWG>("AWG", 2)
+
+internal object AwgSerializer : CurrencySerializer<AWG>(AWG)
 
 /** Azerbaijan Manat, with 2 fraction digits. */
-public object AZN : Currency<AZN>("AZN", 2)
+@Serializable(with = AznSerializer::class) public object AZN : Currency<AZN>("AZN", 2)
+
+internal object AznSerializer : CurrencySerializer<AZN>(AZN)
 
 /** Convertible Mark, with 2 fraction digits. */
-public object BAM : Currency<BAM>("BAM", 2)
+@Serializable(with = BamSerializer::class) public object BAM : Currency<BAM>("BAM", 2)
+
+internal object BamSerializer : CurrencySerializer<BAM>(BAM)
 
 /** Barbados Dollar, with 2 fraction digits. */
-public object BBD : Currency<BBD>("BBD", 2)
+@Serializable(with = BbdSerializer::class) public object BBD : Currency<BBD>("BBD", 2)
+
+internal object BbdSerializer : CurrencySerializer<BBD>(BBD)
 
 /** Taka, with 2 fraction digits. */
-public object BDT : Currency<BDT>("BDT", 2)
+@Serializable(with = BdtSerializer::class) public object BDT : Currency<BDT>("BDT", 2)
+
+internal object BdtSerializer : CurrencySerializer<BDT>(BDT)
 
 /** Bulgarian Lev, with 2 fraction digits. Withdrawn in 2026-01. */
-public object BGN : Currency<BGN>("BGN", 2)
+@Serializable(with = BgnSerializer::class) public object BGN : Currency<BGN>("BGN", 2)
+
+internal object BgnSerializer : CurrencySerializer<BGN>(BGN)
 
 /** Bahraini Dinar, with 3 fraction digits. */
-public object BHD : Currency<BHD>("BHD", 3)
+@Serializable(with = BhdSerializer::class) public object BHD : Currency<BHD>("BHD", 3)
+
+internal object BhdSerializer : CurrencySerializer<BHD>(BHD)
 
 /** Burundi Franc, with 0 fraction digits. */
-public object BIF : Currency<BIF>("BIF", 0)
+@Serializable(with = BifSerializer::class) public object BIF : Currency<BIF>("BIF", 0)
+
+internal object BifSerializer : CurrencySerializer<BIF>(BIF)
 
 /** Bermudian Dollar, with 2 fraction digits. */
-public object BMD : Currency<BMD>("BMD", 2)
+@Serializable(with = BmdSerializer::class) public object BMD : Currency<BMD>("BMD", 2)
+
+internal object BmdSerializer : CurrencySerializer<BMD>(BMD)
 
 /** Brunei Dollar, with 2 fraction digits. */
-public object BND : Currency<BND>("BND", 2)
+@Serializable(with = BndSerializer::class) public object BND : Currency<BND>("BND", 2)
+
+internal object BndSerializer : CurrencySerializer<BND>(BND)
 
 /** Boliviano, with 2 fraction digits. */
-public object BOB : Currency<BOB>("BOB", 2)
+@Serializable(with = BobSerializer::class) public object BOB : Currency<BOB>("BOB", 2)
+
+internal object BobSerializer : CurrencySerializer<BOB>(BOB)
 
 /** Mvdol, with 2 fraction digits. */
-public object BOV : Currency<BOV>("BOV", 2)
+@Serializable(with = BovSerializer::class) public object BOV : Currency<BOV>("BOV", 2)
+
+internal object BovSerializer : CurrencySerializer<BOV>(BOV)
 
 /** Brazilian Real, with 2 fraction digits. */
-public object BRL : Currency<BRL>("BRL", 2)
+@Serializable(with = BrlSerializer::class) public object BRL : Currency<BRL>("BRL", 2)
+
+internal object BrlSerializer : CurrencySerializer<BRL>(BRL)
 
 /** Bahamian Dollar, with 2 fraction digits. */
-public object BSD : Currency<BSD>("BSD", 2)
+@Serializable(with = BsdSerializer::class) public object BSD : Currency<BSD>("BSD", 2)
+
+internal object BsdSerializer : CurrencySerializer<BSD>(BSD)
 
 /** Ngultrum, with 2 fraction digits. */
-public object BTN : Currency<BTN>("BTN", 2)
+@Serializable(with = BtnSerializer::class) public object BTN : Currency<BTN>("BTN", 2)
+
+internal object BtnSerializer : CurrencySerializer<BTN>(BTN)
 
 /** Pula, with 2 fraction digits. */
-public object BWP : Currency<BWP>("BWP", 2)
+@Serializable(with = BwpSerializer::class) public object BWP : Currency<BWP>("BWP", 2)
+
+internal object BwpSerializer : CurrencySerializer<BWP>(BWP)
 
 /** Belarusian Ruble, with 2 fraction digits. */
-public object BYN : Currency<BYN>("BYN", 2)
+@Serializable(with = BynSerializer::class) public object BYN : Currency<BYN>("BYN", 2)
+
+internal object BynSerializer : CurrencySerializer<BYN>(BYN)
 
 /** Belarusian Ruble, with 0 fraction digits. Withdrawn in 2017-01. */
-public object BYR : Currency<BYR>("BYR", 0)
+@Serializable(with = ByrSerializer::class) public object BYR : Currency<BYR>("BYR", 0)
+
+internal object ByrSerializer : CurrencySerializer<BYR>(BYR)
 
 /** Belize Dollar, with 2 fraction digits. */
-public object BZD : Currency<BZD>("BZD", 2)
+@Serializable(with = BzdSerializer::class) public object BZD : Currency<BZD>("BZD", 2)
+
+internal object BzdSerializer : CurrencySerializer<BZD>(BZD)
 
 /** Canadian Dollar, with 2 fraction digits. */
-public object CAD : Currency<CAD>("CAD", 2)
+@Serializable(with = CadSerializer::class) public object CAD : Currency<CAD>("CAD", 2)
+
+internal object CadSerializer : CurrencySerializer<CAD>(CAD)
 
 /** Congolese Franc, with 2 fraction digits. */
-public object CDF : Currency<CDF>("CDF", 2)
+@Serializable(with = CdfSerializer::class) public object CDF : Currency<CDF>("CDF", 2)
+
+internal object CdfSerializer : CurrencySerializer<CDF>(CDF)
 
 /** WIR Euro, with 2 fraction digits. */
-public object CHE : Currency<CHE>("CHE", 2)
+@Serializable(with = CheSerializer::class) public object CHE : Currency<CHE>("CHE", 2)
+
+internal object CheSerializer : CurrencySerializer<CHE>(CHE)
 
 /** Swiss Franc, with 2 fraction digits. */
-public object CHF : Currency<CHF>("CHF", 2)
+@Serializable(with = ChfSerializer::class) public object CHF : Currency<CHF>("CHF", 2)
+
+internal object ChfSerializer : CurrencySerializer<CHF>(CHF)
 
 /** WIR Franc, with 2 fraction digits. */
-public object CHW : Currency<CHW>("CHW", 2)
+@Serializable(with = ChwSerializer::class) public object CHW : Currency<CHW>("CHW", 2)
+
+internal object ChwSerializer : CurrencySerializer<CHW>(CHW)
 
 /** Unidad de Fomento, with 4 fraction digits. */
-public object CLF : Currency<CLF>("CLF", 4)
+@Serializable(with = ClfSerializer::class) public object CLF : Currency<CLF>("CLF", 4)
+
+internal object ClfSerializer : CurrencySerializer<CLF>(CLF)
 
 /** Chilean Peso, with 0 fraction digits. */
-public object CLP : Currency<CLP>("CLP", 0)
+@Serializable(with = ClpSerializer::class) public object CLP : Currency<CLP>("CLP", 0)
+
+internal object ClpSerializer : CurrencySerializer<CLP>(CLP)
 
 /** Yuan Renminbi, with 2 fraction digits. */
-public object CNY : Currency<CNY>("CNY", 2)
+@Serializable(with = CnySerializer::class) public object CNY : Currency<CNY>("CNY", 2)
+
+internal object CnySerializer : CurrencySerializer<CNY>(CNY)
 
 /** Colombian Peso, with 2 fraction digits. */
-public object COP : Currency<COP>("COP", 2)
+@Serializable(with = CopSerializer::class) public object COP : Currency<COP>("COP", 2)
+
+internal object CopSerializer : CurrencySerializer<COP>(COP)
 
 /** Unidad de Valor Real, with 2 fraction digits. */
-public object COU : Currency<COU>("COU", 2)
+@Serializable(with = CouSerializer::class) public object COU : Currency<COU>("COU", 2)
+
+internal object CouSerializer : CurrencySerializer<COU>(COU)
 
 /** Costa Rican Colon, with 2 fraction digits. */
-public object CRC : Currency<CRC>("CRC", 2)
+@Serializable(with = CrcSerializer::class) public object CRC : Currency<CRC>("CRC", 2)
+
+internal object CrcSerializer : CurrencySerializer<CRC>(CRC)
 
 /** Peso Convertible, with 2 fraction digits. Withdrawn in 2021-06. */
-public object CUC : Currency<CUC>("CUC", 2)
+@Serializable(with = CucSerializer::class) public object CUC : Currency<CUC>("CUC", 2)
+
+internal object CucSerializer : CurrencySerializer<CUC>(CUC)
 
 /** Cuban Peso, with 2 fraction digits. */
-public object CUP : Currency<CUP>("CUP", 2)
+@Serializable(with = CupSerializer::class) public object CUP : Currency<CUP>("CUP", 2)
+
+internal object CupSerializer : CurrencySerializer<CUP>(CUP)
 
 /** Cabo Verde Escudo, with 2 fraction digits. */
-public object CVE : Currency<CVE>("CVE", 2)
+@Serializable(with = CveSerializer::class) public object CVE : Currency<CVE>("CVE", 2)
+
+internal object CveSerializer : CurrencySerializer<CVE>(CVE)
 
 /** Czech Koruna, with 2 fraction digits. */
-public object CZK : Currency<CZK>("CZK", 2)
+@Serializable(with = CzkSerializer::class) public object CZK : Currency<CZK>("CZK", 2)
+
+internal object CzkSerializer : CurrencySerializer<CZK>(CZK)
 
 /** Djibouti Franc, with 0 fraction digits. */
-public object DJF : Currency<DJF>("DJF", 0)
+@Serializable(with = DjfSerializer::class) public object DJF : Currency<DJF>("DJF", 0)
+
+internal object DjfSerializer : CurrencySerializer<DJF>(DJF)
 
 /** Danish Krone, with 2 fraction digits. */
-public object DKK : Currency<DKK>("DKK", 2)
+@Serializable(with = DkkSerializer::class) public object DKK : Currency<DKK>("DKK", 2)
+
+internal object DkkSerializer : CurrencySerializer<DKK>(DKK)
 
 /** Dominican Peso, with 2 fraction digits. */
-public object DOP : Currency<DOP>("DOP", 2)
+@Serializable(with = DopSerializer::class) public object DOP : Currency<DOP>("DOP", 2)
+
+internal object DopSerializer : CurrencySerializer<DOP>(DOP)
 
 /** Algerian Dinar, with 2 fraction digits. */
-public object DZD : Currency<DZD>("DZD", 2)
+@Serializable(with = DzdSerializer::class) public object DZD : Currency<DZD>("DZD", 2)
+
+internal object DzdSerializer : CurrencySerializer<DZD>(DZD)
 
 /** Egyptian Pound, with 2 fraction digits. */
-public object EGP : Currency<EGP>("EGP", 2)
+@Serializable(with = EgpSerializer::class) public object EGP : Currency<EGP>("EGP", 2)
+
+internal object EgpSerializer : CurrencySerializer<EGP>(EGP)
 
 /** Nakfa, with 2 fraction digits. */
-public object ERN : Currency<ERN>("ERN", 2)
+@Serializable(with = ErnSerializer::class) public object ERN : Currency<ERN>("ERN", 2)
+
+internal object ErnSerializer : CurrencySerializer<ERN>(ERN)
 
 /** Ethiopian Birr, with 2 fraction digits. */
-public object ETB : Currency<ETB>("ETB", 2)
+@Serializable(with = EtbSerializer::class) public object ETB : Currency<ETB>("ETB", 2)
+
+internal object EtbSerializer : CurrencySerializer<ETB>(ETB)
 
 /** Euro, with 2 fraction digits. */
-public object EUR : Currency<EUR>("EUR", 2)
+@Serializable(with = EurSerializer::class) public object EUR : Currency<EUR>("EUR", 2)
+
+internal object EurSerializer : CurrencySerializer<EUR>(EUR)
 
 /** Fiji Dollar, with 2 fraction digits. */
-public object FJD : Currency<FJD>("FJD", 2)
+@Serializable(with = FjdSerializer::class) public object FJD : Currency<FJD>("FJD", 2)
+
+internal object FjdSerializer : CurrencySerializer<FJD>(FJD)
 
 /** Falkland Islands Pound, with 2 fraction digits. */
-public object FKP : Currency<FKP>("FKP", 2)
+@Serializable(with = FkpSerializer::class) public object FKP : Currency<FKP>("FKP", 2)
+
+internal object FkpSerializer : CurrencySerializer<FKP>(FKP)
 
 /** Pound Sterling, with 2 fraction digits. */
-public object GBP : Currency<GBP>("GBP", 2)
+@Serializable(with = GbpSerializer::class) public object GBP : Currency<GBP>("GBP", 2)
+
+internal object GbpSerializer : CurrencySerializer<GBP>(GBP)
 
 /** Lari, with 2 fraction digits. */
-public object GEL : Currency<GEL>("GEL", 2)
+@Serializable(with = GelSerializer::class) public object GEL : Currency<GEL>("GEL", 2)
+
+internal object GelSerializer : CurrencySerializer<GEL>(GEL)
 
 /** Ghana Cedi, with 2 fraction digits. */
-public object GHS : Currency<GHS>("GHS", 2)
+@Serializable(with = GhsSerializer::class) public object GHS : Currency<GHS>("GHS", 2)
+
+internal object GhsSerializer : CurrencySerializer<GHS>(GHS)
 
 /** Gibraltar Pound, with 2 fraction digits. */
-public object GIP : Currency<GIP>("GIP", 2)
+@Serializable(with = GipSerializer::class) public object GIP : Currency<GIP>("GIP", 2)
+
+internal object GipSerializer : CurrencySerializer<GIP>(GIP)
 
 /** Dalasi, with 2 fraction digits. */
-public object GMD : Currency<GMD>("GMD", 2)
+@Serializable(with = GmdSerializer::class) public object GMD : Currency<GMD>("GMD", 2)
+
+internal object GmdSerializer : CurrencySerializer<GMD>(GMD)
 
 /** Guinean Franc, with 0 fraction digits. */
-public object GNF : Currency<GNF>("GNF", 0)
+@Serializable(with = GnfSerializer::class) public object GNF : Currency<GNF>("GNF", 0)
+
+internal object GnfSerializer : CurrencySerializer<GNF>(GNF)
 
 /** Quetzal, with 2 fraction digits. */
-public object GTQ : Currency<GTQ>("GTQ", 2)
+@Serializable(with = GtqSerializer::class) public object GTQ : Currency<GTQ>("GTQ", 2)
+
+internal object GtqSerializer : CurrencySerializer<GTQ>(GTQ)
 
 /** Guyana Dollar, with 2 fraction digits. */
-public object GYD : Currency<GYD>("GYD", 2)
+@Serializable(with = GydSerializer::class) public object GYD : Currency<GYD>("GYD", 2)
+
+internal object GydSerializer : CurrencySerializer<GYD>(GYD)
 
 /** Hong Kong Dollar, with 2 fraction digits. */
-public object HKD : Currency<HKD>("HKD", 2)
+@Serializable(with = HkdSerializer::class) public object HKD : Currency<HKD>("HKD", 2)
+
+internal object HkdSerializer : CurrencySerializer<HKD>(HKD)
 
 /** Lempira, with 2 fraction digits. */
-public object HNL : Currency<HNL>("HNL", 2)
+@Serializable(with = HnlSerializer::class) public object HNL : Currency<HNL>("HNL", 2)
+
+internal object HnlSerializer : CurrencySerializer<HNL>(HNL)
 
 /** Kuna, with 2 fraction digits. Withdrawn in 2023-01. */
-public object HRK : Currency<HRK>("HRK", 2)
+@Serializable(with = HrkSerializer::class) public object HRK : Currency<HRK>("HRK", 2)
+
+internal object HrkSerializer : CurrencySerializer<HRK>(HRK)
 
 /** Gourde, with 2 fraction digits. */
-public object HTG : Currency<HTG>("HTG", 2)
+@Serializable(with = HtgSerializer::class) public object HTG : Currency<HTG>("HTG", 2)
+
+internal object HtgSerializer : CurrencySerializer<HTG>(HTG)
 
 /** Forint, with 2 fraction digits. */
-public object HUF : Currency<HUF>("HUF", 2)
+@Serializable(with = HufSerializer::class) public object HUF : Currency<HUF>("HUF", 2)
+
+internal object HufSerializer : CurrencySerializer<HUF>(HUF)
 
 /** Rupiah, with 2 fraction digits. */
-public object IDR : Currency<IDR>("IDR", 2)
+@Serializable(with = IdrSerializer::class) public object IDR : Currency<IDR>("IDR", 2)
+
+internal object IdrSerializer : CurrencySerializer<IDR>(IDR)
 
 /** New Israeli Sheqel, with 2 fraction digits. */
-public object ILS : Currency<ILS>("ILS", 2)
+@Serializable(with = IlsSerializer::class) public object ILS : Currency<ILS>("ILS", 2)
+
+internal object IlsSerializer : CurrencySerializer<ILS>(ILS)
 
 /** Indian Rupee, with 2 fraction digits. */
-public object INR : Currency<INR>("INR", 2)
+@Serializable(with = InrSerializer::class) public object INR : Currency<INR>("INR", 2)
+
+internal object InrSerializer : CurrencySerializer<INR>(INR)
 
 /** Iraqi Dinar, with 3 fraction digits. */
-public object IQD : Currency<IQD>("IQD", 3)
+@Serializable(with = IqdSerializer::class) public object IQD : Currency<IQD>("IQD", 3)
+
+internal object IqdSerializer : CurrencySerializer<IQD>(IQD)
 
 /** Iranian Rial, with 2 fraction digits. */
-public object IRR : Currency<IRR>("IRR", 2)
+@Serializable(with = IrrSerializer::class) public object IRR : Currency<IRR>("IRR", 2)
+
+internal object IrrSerializer : CurrencySerializer<IRR>(IRR)
 
 /** Iceland Krona, with 0 fraction digits. */
-public object ISK : Currency<ISK>("ISK", 0)
+@Serializable(with = IskSerializer::class) public object ISK : Currency<ISK>("ISK", 0)
+
+internal object IskSerializer : CurrencySerializer<ISK>(ISK)
 
 /** Jamaican Dollar, with 2 fraction digits. */
-public object JMD : Currency<JMD>("JMD", 2)
+@Serializable(with = JmdSerializer::class) public object JMD : Currency<JMD>("JMD", 2)
+
+internal object JmdSerializer : CurrencySerializer<JMD>(JMD)
 
 /** Jordanian Dinar, with 3 fraction digits. */
-public object JOD : Currency<JOD>("JOD", 3)
+@Serializable(with = JodSerializer::class) public object JOD : Currency<JOD>("JOD", 3)
+
+internal object JodSerializer : CurrencySerializer<JOD>(JOD)
 
 /** Yen, with 0 fraction digits. */
-public object JPY : Currency<JPY>("JPY", 0)
+@Serializable(with = JpySerializer::class) public object JPY : Currency<JPY>("JPY", 0)
+
+internal object JpySerializer : CurrencySerializer<JPY>(JPY)
 
 /** Kenyan Shilling, with 2 fraction digits. */
-public object KES : Currency<KES>("KES", 2)
+@Serializable(with = KesSerializer::class) public object KES : Currency<KES>("KES", 2)
+
+internal object KesSerializer : CurrencySerializer<KES>(KES)
 
 /** Som, with 2 fraction digits. */
-public object KGS : Currency<KGS>("KGS", 2)
+@Serializable(with = KgsSerializer::class) public object KGS : Currency<KGS>("KGS", 2)
+
+internal object KgsSerializer : CurrencySerializer<KGS>(KGS)
 
 /** Riel, with 2 fraction digits. */
-public object KHR : Currency<KHR>("KHR", 2)
+@Serializable(with = KhrSerializer::class) public object KHR : Currency<KHR>("KHR", 2)
+
+internal object KhrSerializer : CurrencySerializer<KHR>(KHR)
 
 /** Comorian Franc, with 0 fraction digits. */
-public object KMF : Currency<KMF>("KMF", 0)
+@Serializable(with = KmfSerializer::class) public object KMF : Currency<KMF>("KMF", 0)
+
+internal object KmfSerializer : CurrencySerializer<KMF>(KMF)
 
 /** North Korean Won, with 2 fraction digits. */
-public object KPW : Currency<KPW>("KPW", 2)
+@Serializable(with = KpwSerializer::class) public object KPW : Currency<KPW>("KPW", 2)
+
+internal object KpwSerializer : CurrencySerializer<KPW>(KPW)
 
 /** Won, with 0 fraction digits. */
-public object KRW : Currency<KRW>("KRW", 0)
+@Serializable(with = KrwSerializer::class) public object KRW : Currency<KRW>("KRW", 0)
+
+internal object KrwSerializer : CurrencySerializer<KRW>(KRW)
 
 /** Kuwaiti Dinar, with 3 fraction digits. */
-public object KWD : Currency<KWD>("KWD", 3)
+@Serializable(with = KwdSerializer::class) public object KWD : Currency<KWD>("KWD", 3)
+
+internal object KwdSerializer : CurrencySerializer<KWD>(KWD)
 
 /** Cayman Islands Dollar, with 2 fraction digits. */
-public object KYD : Currency<KYD>("KYD", 2)
+@Serializable(with = KydSerializer::class) public object KYD : Currency<KYD>("KYD", 2)
+
+internal object KydSerializer : CurrencySerializer<KYD>(KYD)
 
 /** Tenge, with 2 fraction digits. */
-public object KZT : Currency<KZT>("KZT", 2)
+@Serializable(with = KztSerializer::class) public object KZT : Currency<KZT>("KZT", 2)
+
+internal object KztSerializer : CurrencySerializer<KZT>(KZT)
 
 /** Lao Kip, with 2 fraction digits. */
-public object LAK : Currency<LAK>("LAK", 2)
+@Serializable(with = LakSerializer::class) public object LAK : Currency<LAK>("LAK", 2)
+
+internal object LakSerializer : CurrencySerializer<LAK>(LAK)
 
 /** Lebanese Pound, with 2 fraction digits. */
-public object LBP : Currency<LBP>("LBP", 2)
+@Serializable(with = LbpSerializer::class) public object LBP : Currency<LBP>("LBP", 2)
+
+internal object LbpSerializer : CurrencySerializer<LBP>(LBP)
 
 /** Sri Lanka Rupee, with 2 fraction digits. */
-public object LKR : Currency<LKR>("LKR", 2)
+@Serializable(with = LkrSerializer::class) public object LKR : Currency<LKR>("LKR", 2)
+
+internal object LkrSerializer : CurrencySerializer<LKR>(LKR)
 
 /** Liberian Dollar, with 2 fraction digits. */
-public object LRD : Currency<LRD>("LRD", 2)
+@Serializable(with = LrdSerializer::class) public object LRD : Currency<LRD>("LRD", 2)
+
+internal object LrdSerializer : CurrencySerializer<LRD>(LRD)
 
 /** Loti, with 2 fraction digits. */
-public object LSL : Currency<LSL>("LSL", 2)
+@Serializable(with = LslSerializer::class) public object LSL : Currency<LSL>("LSL", 2)
+
+internal object LslSerializer : CurrencySerializer<LSL>(LSL)
 
 /** Libyan Dinar, with 3 fraction digits. */
-public object LYD : Currency<LYD>("LYD", 3)
+@Serializable(with = LydSerializer::class) public object LYD : Currency<LYD>("LYD", 3)
+
+internal object LydSerializer : CurrencySerializer<LYD>(LYD)
 
 /** Moroccan Dirham, with 2 fraction digits. */
-public object MAD : Currency<MAD>("MAD", 2)
+@Serializable(with = MadSerializer::class) public object MAD : Currency<MAD>("MAD", 2)
+
+internal object MadSerializer : CurrencySerializer<MAD>(MAD)
 
 /** Moldovan Leu, with 2 fraction digits. */
-public object MDL : Currency<MDL>("MDL", 2)
+@Serializable(with = MdlSerializer::class) public object MDL : Currency<MDL>("MDL", 2)
+
+internal object MdlSerializer : CurrencySerializer<MDL>(MDL)
 
 /** Malagasy Ariary, with 2 fraction digits. */
-public object MGA : Currency<MGA>("MGA", 2)
+@Serializable(with = MgaSerializer::class) public object MGA : Currency<MGA>("MGA", 2)
+
+internal object MgaSerializer : CurrencySerializer<MGA>(MGA)
 
 /** Denar, with 2 fraction digits. */
-public object MKD : Currency<MKD>("MKD", 2)
+@Serializable(with = MkdSerializer::class) public object MKD : Currency<MKD>("MKD", 2)
+
+internal object MkdSerializer : CurrencySerializer<MKD>(MKD)
 
 /** Kyat, with 2 fraction digits. */
-public object MMK : Currency<MMK>("MMK", 2)
+@Serializable(with = MmkSerializer::class) public object MMK : Currency<MMK>("MMK", 2)
+
+internal object MmkSerializer : CurrencySerializer<MMK>(MMK)
 
 /** Tugrik, with 2 fraction digits. */
-public object MNT : Currency<MNT>("MNT", 2)
+@Serializable(with = MntSerializer::class) public object MNT : Currency<MNT>("MNT", 2)
+
+internal object MntSerializer : CurrencySerializer<MNT>(MNT)
 
 /** Pataca, with 2 fraction digits. */
-public object MOP : Currency<MOP>("MOP", 2)
+@Serializable(with = MopSerializer::class) public object MOP : Currency<MOP>("MOP", 2)
+
+internal object MopSerializer : CurrencySerializer<MOP>(MOP)
 
 /** Ouguiya, with 2 fraction digits. Withdrawn in 2017-12. */
-public object MRO : Currency<MRO>("MRO", 2)
+@Serializable(with = MroSerializer::class) public object MRO : Currency<MRO>("MRO", 2)
+
+internal object MroSerializer : CurrencySerializer<MRO>(MRO)
 
 /** Ouguiya, with 2 fraction digits. */
-public object MRU : Currency<MRU>("MRU", 2)
+@Serializable(with = MruSerializer::class) public object MRU : Currency<MRU>("MRU", 2)
+
+internal object MruSerializer : CurrencySerializer<MRU>(MRU)
 
 /** Mauritius Rupee, with 2 fraction digits. */
-public object MUR : Currency<MUR>("MUR", 2)
+@Serializable(with = MurSerializer::class) public object MUR : Currency<MUR>("MUR", 2)
+
+internal object MurSerializer : CurrencySerializer<MUR>(MUR)
 
 /** Rufiyaa, with 2 fraction digits. */
-public object MVR : Currency<MVR>("MVR", 2)
+@Serializable(with = MvrSerializer::class) public object MVR : Currency<MVR>("MVR", 2)
+
+internal object MvrSerializer : CurrencySerializer<MVR>(MVR)
 
 /** Malawi Kwacha, with 2 fraction digits. */
-public object MWK : Currency<MWK>("MWK", 2)
+@Serializable(with = MwkSerializer::class) public object MWK : Currency<MWK>("MWK", 2)
+
+internal object MwkSerializer : CurrencySerializer<MWK>(MWK)
 
 /** Mexican Peso, with 2 fraction digits. */
-public object MXN : Currency<MXN>("MXN", 2)
+@Serializable(with = MxnSerializer::class) public object MXN : Currency<MXN>("MXN", 2)
+
+internal object MxnSerializer : CurrencySerializer<MXN>(MXN)
 
 /** Mexican Unidad de Inversion (UDI), with 2 fraction digits. */
-public object MXV : Currency<MXV>("MXV", 2)
+@Serializable(with = MxvSerializer::class) public object MXV : Currency<MXV>("MXV", 2)
+
+internal object MxvSerializer : CurrencySerializer<MXV>(MXV)
 
 /** Malaysian Ringgit, with 2 fraction digits. */
-public object MYR : Currency<MYR>("MYR", 2)
+@Serializable(with = MyrSerializer::class) public object MYR : Currency<MYR>("MYR", 2)
+
+internal object MyrSerializer : CurrencySerializer<MYR>(MYR)
 
 /** Mozambique Metical, with 2 fraction digits. */
-public object MZN : Currency<MZN>("MZN", 2)
+@Serializable(with = MznSerializer::class) public object MZN : Currency<MZN>("MZN", 2)
+
+internal object MznSerializer : CurrencySerializer<MZN>(MZN)
 
 /** Namibia Dollar, with 2 fraction digits. */
-public object NAD : Currency<NAD>("NAD", 2)
+@Serializable(with = NadSerializer::class) public object NAD : Currency<NAD>("NAD", 2)
+
+internal object NadSerializer : CurrencySerializer<NAD>(NAD)
 
 /** Naira, with 2 fraction digits. */
-public object NGN : Currency<NGN>("NGN", 2)
+@Serializable(with = NgnSerializer::class) public object NGN : Currency<NGN>("NGN", 2)
+
+internal object NgnSerializer : CurrencySerializer<NGN>(NGN)
 
 /** Cordoba Oro, with 2 fraction digits. */
-public object NIO : Currency<NIO>("NIO", 2)
+@Serializable(with = NioSerializer::class) public object NIO : Currency<NIO>("NIO", 2)
+
+internal object NioSerializer : CurrencySerializer<NIO>(NIO)
 
 /** Norwegian Krone, with 2 fraction digits. */
-public object NOK : Currency<NOK>("NOK", 2)
+@Serializable(with = NokSerializer::class) public object NOK : Currency<NOK>("NOK", 2)
+
+internal object NokSerializer : CurrencySerializer<NOK>(NOK)
 
 /** Nepalese Rupee, with 2 fraction digits. */
-public object NPR : Currency<NPR>("NPR", 2)
+@Serializable(with = NprSerializer::class) public object NPR : Currency<NPR>("NPR", 2)
+
+internal object NprSerializer : CurrencySerializer<NPR>(NPR)
 
 /** New Zealand Dollar, with 2 fraction digits. */
-public object NZD : Currency<NZD>("NZD", 2)
+@Serializable(with = NzdSerializer::class) public object NZD : Currency<NZD>("NZD", 2)
+
+internal object NzdSerializer : CurrencySerializer<NZD>(NZD)
 
 /** Rial Omani, with 3 fraction digits. */
-public object OMR : Currency<OMR>("OMR", 3)
+@Serializable(with = OmrSerializer::class) public object OMR : Currency<OMR>("OMR", 3)
+
+internal object OmrSerializer : CurrencySerializer<OMR>(OMR)
 
 /** Balboa, with 2 fraction digits. */
-public object PAB : Currency<PAB>("PAB", 2)
+@Serializable(with = PabSerializer::class) public object PAB : Currency<PAB>("PAB", 2)
+
+internal object PabSerializer : CurrencySerializer<PAB>(PAB)
 
 /** Sol, with 2 fraction digits. */
-public object PEN : Currency<PEN>("PEN", 2)
+@Serializable(with = PenSerializer::class) public object PEN : Currency<PEN>("PEN", 2)
+
+internal object PenSerializer : CurrencySerializer<PEN>(PEN)
 
 /** Kina, with 2 fraction digits. */
-public object PGK : Currency<PGK>("PGK", 2)
+@Serializable(with = PgkSerializer::class) public object PGK : Currency<PGK>("PGK", 2)
+
+internal object PgkSerializer : CurrencySerializer<PGK>(PGK)
 
 /** Philippine Peso, with 2 fraction digits. */
-public object PHP : Currency<PHP>("PHP", 2)
+@Serializable(with = PhpSerializer::class) public object PHP : Currency<PHP>("PHP", 2)
+
+internal object PhpSerializer : CurrencySerializer<PHP>(PHP)
 
 /** Pakistan Rupee, with 2 fraction digits. */
-public object PKR : Currency<PKR>("PKR", 2)
+@Serializable(with = PkrSerializer::class) public object PKR : Currency<PKR>("PKR", 2)
+
+internal object PkrSerializer : CurrencySerializer<PKR>(PKR)
 
 /** Zloty, with 2 fraction digits. */
-public object PLN : Currency<PLN>("PLN", 2)
+@Serializable(with = PlnSerializer::class) public object PLN : Currency<PLN>("PLN", 2)
+
+internal object PlnSerializer : CurrencySerializer<PLN>(PLN)
 
 /** Guarani, with 0 fraction digits. */
-public object PYG : Currency<PYG>("PYG", 0)
+@Serializable(with = PygSerializer::class) public object PYG : Currency<PYG>("PYG", 0)
+
+internal object PygSerializer : CurrencySerializer<PYG>(PYG)
 
 /** Qatari Rial, with 2 fraction digits. */
-public object QAR : Currency<QAR>("QAR", 2)
+@Serializable(with = QarSerializer::class) public object QAR : Currency<QAR>("QAR", 2)
+
+internal object QarSerializer : CurrencySerializer<QAR>(QAR)
 
 /** Romanian Leu, with 2 fraction digits. */
-public object RON : Currency<RON>("RON", 2)
+@Serializable(with = RonSerializer::class) public object RON : Currency<RON>("RON", 2)
+
+internal object RonSerializer : CurrencySerializer<RON>(RON)
 
 /** Serbian Dinar, with 2 fraction digits. */
-public object RSD : Currency<RSD>("RSD", 2)
+@Serializable(with = RsdSerializer::class) public object RSD : Currency<RSD>("RSD", 2)
+
+internal object RsdSerializer : CurrencySerializer<RSD>(RSD)
 
 /** Russian Ruble, with 2 fraction digits. */
-public object RUB : Currency<RUB>("RUB", 2)
+@Serializable(with = RubSerializer::class) public object RUB : Currency<RUB>("RUB", 2)
+
+internal object RubSerializer : CurrencySerializer<RUB>(RUB)
 
 /** Rwanda Franc, with 0 fraction digits. */
-public object RWF : Currency<RWF>("RWF", 0)
+@Serializable(with = RwfSerializer::class) public object RWF : Currency<RWF>("RWF", 0)
+
+internal object RwfSerializer : CurrencySerializer<RWF>(RWF)
 
 /** Saudi Riyal, with 2 fraction digits. */
-public object SAR : Currency<SAR>("SAR", 2)
+@Serializable(with = SarSerializer::class) public object SAR : Currency<SAR>("SAR", 2)
+
+internal object SarSerializer : CurrencySerializer<SAR>(SAR)
 
 /** Solomon Islands Dollar, with 2 fraction digits. */
-public object SBD : Currency<SBD>("SBD", 2)
+@Serializable(with = SbdSerializer::class) public object SBD : Currency<SBD>("SBD", 2)
+
+internal object SbdSerializer : CurrencySerializer<SBD>(SBD)
 
 /** Seychelles Rupee, with 2 fraction digits. */
-public object SCR : Currency<SCR>("SCR", 2)
+@Serializable(with = ScrSerializer::class) public object SCR : Currency<SCR>("SCR", 2)
+
+internal object ScrSerializer : CurrencySerializer<SCR>(SCR)
 
 /** Sudanese Pound, with 2 fraction digits. */
-public object SDG : Currency<SDG>("SDG", 2)
+@Serializable(with = SdgSerializer::class) public object SDG : Currency<SDG>("SDG", 2)
+
+internal object SdgSerializer : CurrencySerializer<SDG>(SDG)
 
 /** Swedish Krona, with 2 fraction digits. */
-public object SEK : Currency<SEK>("SEK", 2)
+@Serializable(with = SekSerializer::class) public object SEK : Currency<SEK>("SEK", 2)
+
+internal object SekSerializer : CurrencySerializer<SEK>(SEK)
 
 /** Singapore Dollar, with 2 fraction digits. */
-public object SGD : Currency<SGD>("SGD", 2)
+@Serializable(with = SgdSerializer::class) public object SGD : Currency<SGD>("SGD", 2)
+
+internal object SgdSerializer : CurrencySerializer<SGD>(SGD)
 
 /** Saint Helena Pound, with 2 fraction digits. */
-public object SHP : Currency<SHP>("SHP", 2)
+@Serializable(with = ShpSerializer::class) public object SHP : Currency<SHP>("SHP", 2)
+
+internal object ShpSerializer : CurrencySerializer<SHP>(SHP)
 
 /** Leone, with 2 fraction digits. */
-public object SLE : Currency<SLE>("SLE", 2)
+@Serializable(with = SleSerializer::class) public object SLE : Currency<SLE>("SLE", 2)
+
+internal object SleSerializer : CurrencySerializer<SLE>(SLE)
 
 /** Leone, with 2 fraction digits. Withdrawn in 2023-12. */
-public object SLL : Currency<SLL>("SLL", 2)
+@Serializable(with = SllSerializer::class) public object SLL : Currency<SLL>("SLL", 2)
+
+internal object SllSerializer : CurrencySerializer<SLL>(SLL)
 
 /** Somali Shilling, with 2 fraction digits. */
-public object SOS : Currency<SOS>("SOS", 2)
+@Serializable(with = SosSerializer::class) public object SOS : Currency<SOS>("SOS", 2)
+
+internal object SosSerializer : CurrencySerializer<SOS>(SOS)
 
 /** Surinam Dollar, with 2 fraction digits. */
-public object SRD : Currency<SRD>("SRD", 2)
+@Serializable(with = SrdSerializer::class) public object SRD : Currency<SRD>("SRD", 2)
+
+internal object SrdSerializer : CurrencySerializer<SRD>(SRD)
 
 /** South Sudanese Pound, with 2 fraction digits. */
-public object SSP : Currency<SSP>("SSP", 2)
+@Serializable(with = SspSerializer::class) public object SSP : Currency<SSP>("SSP", 2)
+
+internal object SspSerializer : CurrencySerializer<SSP>(SSP)
 
 /** Dobra, with 2 fraction digits. Withdrawn in 2017-12. */
-public object STD : Currency<STD>("STD", 2)
+@Serializable(with = StdSerializer::class) public object STD : Currency<STD>("STD", 2)
+
+internal object StdSerializer : CurrencySerializer<STD>(STD)
 
 /** Dobra, with 2 fraction digits. */
-public object STN : Currency<STN>("STN", 2)
+@Serializable(with = StnSerializer::class) public object STN : Currency<STN>("STN", 2)
+
+internal object StnSerializer : CurrencySerializer<STN>(STN)
 
 /** El Salvador Colon, with 2 fraction digits. */
-public object SVC : Currency<SVC>("SVC", 2)
+@Serializable(with = SvcSerializer::class) public object SVC : Currency<SVC>("SVC", 2)
+
+internal object SvcSerializer : CurrencySerializer<SVC>(SVC)
 
 /** Syrian Pound, with 2 fraction digits. */
-public object SYP : Currency<SYP>("SYP", 2)
+@Serializable(with = SypSerializer::class) public object SYP : Currency<SYP>("SYP", 2)
+
+internal object SypSerializer : CurrencySerializer<SYP>(SYP)
 
 /** Lilangeni, with 2 fraction digits. */
-public object SZL : Currency<SZL>("SZL", 2)
+@Serializable(with = SzlSerializer::class) public object SZL : Currency<SZL>("SZL", 2)
+
+internal object SzlSerializer : CurrencySerializer<SZL>(SZL)
 
 /** Baht, with 2 fraction digits. */
-public object THB : Currency<THB>("THB", 2)
+@Serializable(with = ThbSerializer::class) public object THB : Currency<THB>("THB", 2)
+
+internal object ThbSerializer : CurrencySerializer<THB>(THB)
 
 /** Somoni, with 2 fraction digits. */
-public object TJS : Currency<TJS>("TJS", 2)
+@Serializable(with = TjsSerializer::class) public object TJS : Currency<TJS>("TJS", 2)
+
+internal object TjsSerializer : CurrencySerializer<TJS>(TJS)
 
 /** Turkmenistan New Manat, with 2 fraction digits. */
-public object TMT : Currency<TMT>("TMT", 2)
+@Serializable(with = TmtSerializer::class) public object TMT : Currency<TMT>("TMT", 2)
+
+internal object TmtSerializer : CurrencySerializer<TMT>(TMT)
 
 /** Tunisian Dinar, with 3 fraction digits. */
-public object TND : Currency<TND>("TND", 3)
+@Serializable(with = TndSerializer::class) public object TND : Currency<TND>("TND", 3)
+
+internal object TndSerializer : CurrencySerializer<TND>(TND)
 
 /** Pa’anga, with 2 fraction digits. */
-public object TOP : Currency<TOP>("TOP", 2)
+@Serializable(with = TopSerializer::class) public object TOP : Currency<TOP>("TOP", 2)
+
+internal object TopSerializer : CurrencySerializer<TOP>(TOP)
 
 /** Turkish Lira, with 2 fraction digits. */
-public object TRY : Currency<TRY>("TRY", 2)
+@Serializable(with = TrySerializer::class) public object TRY : Currency<TRY>("TRY", 2)
+
+internal object TrySerializer : CurrencySerializer<TRY>(TRY)
 
 /** Trinidad and Tobago Dollar, with 2 fraction digits. */
-public object TTD : Currency<TTD>("TTD", 2)
+@Serializable(with = TtdSerializer::class) public object TTD : Currency<TTD>("TTD", 2)
+
+internal object TtdSerializer : CurrencySerializer<TTD>(TTD)
 
 /** New Taiwan Dollar, with 2 fraction digits. */
-public object TWD : Currency<TWD>("TWD", 2)
+@Serializable(with = TwdSerializer::class) public object TWD : Currency<TWD>("TWD", 2)
+
+internal object TwdSerializer : CurrencySerializer<TWD>(TWD)
 
 /** Tanzanian Shilling, with 2 fraction digits. */
-public object TZS : Currency<TZS>("TZS", 2)
+@Serializable(with = TzsSerializer::class) public object TZS : Currency<TZS>("TZS", 2)
+
+internal object TzsSerializer : CurrencySerializer<TZS>(TZS)
 
 /** Hryvnia, with 2 fraction digits. */
-public object UAH : Currency<UAH>("UAH", 2)
+@Serializable(with = UahSerializer::class) public object UAH : Currency<UAH>("UAH", 2)
+
+internal object UahSerializer : CurrencySerializer<UAH>(UAH)
 
 /** Uganda Shilling, with 0 fraction digits. */
-public object UGX : Currency<UGX>("UGX", 0)
+@Serializable(with = UgxSerializer::class) public object UGX : Currency<UGX>("UGX", 0)
+
+internal object UgxSerializer : CurrencySerializer<UGX>(UGX)
 
 /** US Dollar, with 2 fraction digits. */
-public object USD : Currency<USD>("USD", 2)
+@Serializable(with = UsdSerializer::class) public object USD : Currency<USD>("USD", 2)
+
+internal object UsdSerializer : CurrencySerializer<USD>(USD)
 
 /** US Dollar (Next day), with 2 fraction digits. */
-public object USN : Currency<USN>("USN", 2)
+@Serializable(with = UsnSerializer::class) public object USN : Currency<USN>("USN", 2)
+
+internal object UsnSerializer : CurrencySerializer<USN>(USN)
 
 /** Uruguay Peso en Unidades Indexadas (UI), with 0 fraction digits. */
-public object UYI : Currency<UYI>("UYI", 0)
+@Serializable(with = UyiSerializer::class) public object UYI : Currency<UYI>("UYI", 0)
+
+internal object UyiSerializer : CurrencySerializer<UYI>(UYI)
 
 /** Peso Uruguayo, with 2 fraction digits. */
-public object UYU : Currency<UYU>("UYU", 2)
+@Serializable(with = UyuSerializer::class) public object UYU : Currency<UYU>("UYU", 2)
+
+internal object UyuSerializer : CurrencySerializer<UYU>(UYU)
 
 /** Unidad Previsional, with 4 fraction digits. */
-public object UYW : Currency<UYW>("UYW", 4)
+@Serializable(with = UywSerializer::class) public object UYW : Currency<UYW>("UYW", 4)
+
+internal object UywSerializer : CurrencySerializer<UYW>(UYW)
 
 /** Uzbekistan Sum, with 2 fraction digits. */
-public object UZS : Currency<UZS>("UZS", 2)
+@Serializable(with = UzsSerializer::class) public object UZS : Currency<UZS>("UZS", 2)
+
+internal object UzsSerializer : CurrencySerializer<UZS>(UZS)
 
 /** Bolívar Soberano, with 2 fraction digits. */
-public object VED : Currency<VED>("VED", 2)
+@Serializable(with = VedSerializer::class) public object VED : Currency<VED>("VED", 2)
+
+internal object VedSerializer : CurrencySerializer<VED>(VED)
 
 /** Bolívar, with 2 fraction digits. Withdrawn in 2018-08. */
-public object VEF : Currency<VEF>("VEF", 2)
+@Serializable(with = VefSerializer::class) public object VEF : Currency<VEF>("VEF", 2)
+
+internal object VefSerializer : CurrencySerializer<VEF>(VEF)
 
 /** Bolívar Soberano, with 2 fraction digits. */
-public object VES : Currency<VES>("VES", 2)
+@Serializable(with = VesSerializer::class) public object VES : Currency<VES>("VES", 2)
+
+internal object VesSerializer : CurrencySerializer<VES>(VES)
 
 /** Dong, with 0 fraction digits. */
-public object VND : Currency<VND>("VND", 0)
+@Serializable(with = VndSerializer::class) public object VND : Currency<VND>("VND", 0)
+
+internal object VndSerializer : CurrencySerializer<VND>(VND)
 
 /** Vatu, with 0 fraction digits. */
-public object VUV : Currency<VUV>("VUV", 0)
+@Serializable(with = VuvSerializer::class) public object VUV : Currency<VUV>("VUV", 0)
+
+internal object VuvSerializer : CurrencySerializer<VUV>(VUV)
 
 /** Tala, with 2 fraction digits. */
-public object WST : Currency<WST>("WST", 2)
+@Serializable(with = WstSerializer::class) public object WST : Currency<WST>("WST", 2)
+
+internal object WstSerializer : CurrencySerializer<WST>(WST)
 
 /** Arab Accounting Dinar, with 2 fraction digits. */
-public object XAD : Currency<XAD>("XAD", 2)
+@Serializable(with = XadSerializer::class) public object XAD : Currency<XAD>("XAD", 2)
+
+internal object XadSerializer : CurrencySerializer<XAD>(XAD)
 
 /** CFA Franc BEAC, with 0 fraction digits. */
-public object XAF : Currency<XAF>("XAF", 0)
+@Serializable(with = XafSerializer::class) public object XAF : Currency<XAF>("XAF", 0)
+
+internal object XafSerializer : CurrencySerializer<XAF>(XAF)
 
 /** East Caribbean Dollar, with 2 fraction digits. */
-public object XCD : Currency<XCD>("XCD", 2)
+@Serializable(with = XcdSerializer::class) public object XCD : Currency<XCD>("XCD", 2)
+
+internal object XcdSerializer : CurrencySerializer<XCD>(XCD)
 
 /** Caribbean Guilder, with 2 fraction digits. */
-public object XCG : Currency<XCG>("XCG", 2)
+@Serializable(with = XcgSerializer::class) public object XCG : Currency<XCG>("XCG", 2)
+
+internal object XcgSerializer : CurrencySerializer<XCG>(XCG)
 
 /** CFA Franc BCEAO, with 0 fraction digits. */
-public object XOF : Currency<XOF>("XOF", 0)
+@Serializable(with = XofSerializer::class) public object XOF : Currency<XOF>("XOF", 0)
+
+internal object XofSerializer : CurrencySerializer<XOF>(XOF)
 
 /** CFP Franc, with 0 fraction digits. */
-public object XPF : Currency<XPF>("XPF", 0)
+@Serializable(with = XpfSerializer::class) public object XPF : Currency<XPF>("XPF", 0)
+
+internal object XpfSerializer : CurrencySerializer<XPF>(XPF)
 
 /** Yemeni Rial, with 2 fraction digits. */
-public object YER : Currency<YER>("YER", 2)
+@Serializable(with = YerSerializer::class) public object YER : Currency<YER>("YER", 2)
+
+internal object YerSerializer : CurrencySerializer<YER>(YER)
 
 /** Rand, with 2 fraction digits. */
-public object ZAR : Currency<ZAR>("ZAR", 2)
+@Serializable(with = ZarSerializer::class) public object ZAR : Currency<ZAR>("ZAR", 2)
+
+internal object ZarSerializer : CurrencySerializer<ZAR>(ZAR)
 
 /** Zambian Kwacha, with 2 fraction digits. */
-public object ZMW : Currency<ZMW>("ZMW", 2)
+@Serializable(with = ZmwSerializer::class) public object ZMW : Currency<ZMW>("ZMW", 2)
+
+internal object ZmwSerializer : CurrencySerializer<ZMW>(ZMW)
 
 /** Zimbabwe Gold, with 2 fraction digits. */
-public object ZWG : Currency<ZWG>("ZWG", 2)
+@Serializable(with = ZwgSerializer::class) public object ZWG : Currency<ZWG>("ZWG", 2)
+
+internal object ZwgSerializer : CurrencySerializer<ZWG>(ZWG)
 
 /** Zimbabwe Dollar, with 2 fraction digits. Withdrawn in 2024-09. */
-public object ZWL : Currency<ZWL>("ZWL", 2)
+@Serializable(with = ZwlSerializer::class) public object ZWL : Currency<ZWL>("ZWL", 2)
+
+internal object ZwlSerializer : CurrencySerializer<ZWL>(ZWL)
