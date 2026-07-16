@@ -110,7 +110,7 @@ internal fun magnitude(value: Long): ULong =
     if (value < 0) 0uL - value.toULong() else value.toULong()
 
 /** Returns the high 64 bits of the 128-bit product. */
-private fun multiplyHigh(x: ULong, y: ULong): ULong {
+internal fun multiplyHigh(x: ULong, y: ULong): ULong {
     val xLow = x and UInt.MAX_VALUE.toULong()
     val xHigh = x shr UInt.SIZE_BITS
     val yLow = y and UInt.MAX_VALUE.toULong()
@@ -126,7 +126,7 @@ private fun multiplyHigh(x: ULong, y: ULong): ULong {
  * The divisor must be greater than [high] and at most 2^63.
  */
 // One bit at a time is enough, because only a product too large for a Long gets here
-private fun divide(high: ULong, low: ULong, divisor: ULong): ULong {
+internal fun divide(high: ULong, low: ULong, divisor: ULong): ULong {
     if (high == 0uL) return low / divisor
 
     var remainder = high

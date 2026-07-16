@@ -124,6 +124,26 @@ internal constructor(
         Money(multiplyByDecimal(minorUnits, factor, rounding) { "$minorUnits * $factor" }, currency)
 
     /**
+     * Returns the worth of the amount in the target currency of [rate], so
+     * `USD(100).convert(Rate(USD, EUR, "0.9234"), rounding)` is 92.34 euros.
+     *
+     * Converting with a rate from another currency, or converting untyped money, does not compile.
+     *
+     * The result is computed exactly and rounded once, to a whole number of minor units of the
+     * target.
+     *
+     * Converting in two steps rounds twice, and the second rate multiplies what the first rounding
+     * lost, so the result can be many minor units away from that of the composed rate.
+     *
+     * @throws ArithmeticException if the rounded result does not fit, or if [rounding] is
+     *   [Rounding.Unnecessary] and the result is not exact
+     * @throws IllegalArgumentException if the currency of the amount and the source of [rate] share
+     *   a type and are not equal
+     */
+    public fun <T : Currency<T>> convert(rate: Rate<C, T>, rounding: Rounding): Money<T> =
+        rate.convert(minorUnits, currency, rounding)
+
+    /**
      * Splits the amount in proportion to [weights], into shares that add up to it exactly.
      *
      * Every share starts as its exact proportion rounded toward zero. The minor units that are left
@@ -276,7 +296,7 @@ public fun <C : Currency<C>> Currency<C>.parseOrNull(
         null
     }
 
-private fun Currency<*>.minorUnitsPerMajor(): Long {
+internal fun Currency<*>.minorUnitsPerMajor(): Long {
     var minorUnits = 1L
     repeat(fractionDigits) { minorUnits *= DECIMAL_BASE }
     return minorUnits
