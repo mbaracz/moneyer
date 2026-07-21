@@ -28,9 +28,17 @@ class DecimalStringDifferentialTest {
                             ?.toLongOrNull()
                             ?.let { currency.ofMinorUnits(it) }
 
-                    val actual = currency.parseOrNull(decimal.toPlainString(), rounding)
+                    val fromString = currency.parseOrNull(decimal.toPlainString(), rounding)
 
-                    assertEquals(expected, actual, "$rounding")
+                    val fromBigDecimal =
+                        try {
+                            currency.ofBigDecimal(decimal, rounding)
+                        } catch (_: ArithmeticException) {
+                            null
+                        }
+
+                    assertEquals(expected, fromString, "$rounding")
+                    assertEquals(expected, fromBigDecimal, "$rounding")
                 }
             }
         }
