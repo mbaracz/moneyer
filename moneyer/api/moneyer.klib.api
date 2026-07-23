@@ -1,0 +1,998 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <pl.mbaracz:moneyer>
+final enum class pl.mbaracz.moneyer/Rounding : kotlin/Enum<pl.mbaracz.moneyer/Rounding> { // pl.mbaracz.moneyer/Rounding|null[0]
+    enum entry Ceiling // pl.mbaracz.moneyer/Rounding.Ceiling|null[0]
+    enum entry Down // pl.mbaracz.moneyer/Rounding.Down|null[0]
+    enum entry Floor // pl.mbaracz.moneyer/Rounding.Floor|null[0]
+    enum entry HalfDown // pl.mbaracz.moneyer/Rounding.HalfDown|null[0]
+    enum entry HalfEven // pl.mbaracz.moneyer/Rounding.HalfEven|null[0]
+    enum entry HalfUp // pl.mbaracz.moneyer/Rounding.HalfUp|null[0]
+    enum entry Unnecessary // pl.mbaracz.moneyer/Rounding.Unnecessary|null[0]
+    enum entry Up // pl.mbaracz.moneyer/Rounding.Up|null[0]
+
+    final val entries // pl.mbaracz.moneyer/Rounding.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<pl.mbaracz.moneyer/Rounding> // pl.mbaracz.moneyer/Rounding.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): pl.mbaracz.moneyer/Rounding // pl.mbaracz.moneyer/Rounding.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<pl.mbaracz.moneyer/Rounding> // pl.mbaracz.moneyer/Rounding.values|values#static(){}[0]
+}
+
+abstract class <#A: pl.mbaracz.moneyer/Currency<#A>> pl.mbaracz.moneyer/Currency { // pl.mbaracz.moneyer/Currency|null[0]
+    constructor <init>(kotlin/String, kotlin/Int) // pl.mbaracz.moneyer/Currency.<init>|<init>(kotlin.String;kotlin.Int){}[0]
+
+    final val code // pl.mbaracz.moneyer/Currency.code|{}code[0]
+        final fun <get-code>(): kotlin/String // pl.mbaracz.moneyer/Currency.code.<get-code>|<get-code>(){}[0]
+    final val fractionDigits // pl.mbaracz.moneyer/Currency.fractionDigits|{}fractionDigits[0]
+        final fun <get-fractionDigits>(): kotlin/Int // pl.mbaracz.moneyer/Currency.fractionDigits.<get-fractionDigits>|<get-fractionDigits>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // pl.mbaracz.moneyer/Currency.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pl.mbaracz.moneyer/Currency.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // pl.mbaracz.moneyer/Currency.toString|toString(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // pl.mbaracz.moneyer/Currency.Companion|null[0]
+        final fun <#A2: kotlin/Any?> serializer(kotlinx.serialization/KSerializer<#A2>): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/Currency<#A2>> // pl.mbaracz.moneyer/Currency.Companion.serializer|serializer(kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any?>}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/Currency.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+abstract class <#A: pl.mbaracz.moneyer/Currency<#A>> pl.mbaracz.moneyer/CurrencySerializer : kotlinx.serialization/KSerializer<#A> { // pl.mbaracz.moneyer/CurrencySerializer|null[0]
+    constructor <init>(#A) // pl.mbaracz.moneyer/CurrencySerializer.<init>|<init>(1:0){}[0]
+
+    final val descriptor // pl.mbaracz.moneyer/CurrencySerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // pl.mbaracz.moneyer/CurrencySerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): #A // pl.mbaracz.moneyer/CurrencySerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, #A) // pl.mbaracz.moneyer/CurrencySerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;1:0){}[0]
+}
+
+final class <#A: pl.mbaracz.moneyer/Currency<#A>, #B: pl.mbaracz.moneyer/Currency<#B>> pl.mbaracz.moneyer/Rate { // pl.mbaracz.moneyer/Rate|null[0]
+    constructor <init>(#A, #B, kotlin/Long, kotlin/Long) // pl.mbaracz.moneyer/Rate.<init>|<init>(1:0;1:1;kotlin.Long;kotlin.Long){}[0]
+    constructor <init>(#A, #B, kotlin/String) // pl.mbaracz.moneyer/Rate.<init>|<init>(1:0;1:1;kotlin.String){}[0]
+
+    final fun <#A1: pl.mbaracz.moneyer/Currency<#A1>> times(pl.mbaracz.moneyer/Rate<#B, #A1>): pl.mbaracz.moneyer/Rate<#A, #A1> // pl.mbaracz.moneyer/Rate.times|times(pl.mbaracz.moneyer.Rate<1:1,0:0>){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pl.mbaracz.moneyer/Rate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pl.mbaracz.moneyer/Rate.hashCode|hashCode(){}[0]
+    final fun inverse(): pl.mbaracz.moneyer/Rate<#B, #A> // pl.mbaracz.moneyer/Rate.inverse|inverse(){}[0]
+    final fun toString(): kotlin/String // pl.mbaracz.moneyer/Rate.toString|toString(){}[0]
+}
+
+final class <#A: pl.mbaracz.moneyer/Currency<#A>> pl.mbaracz.moneyer/Money : kotlin/Comparable<pl.mbaracz.moneyer/Money<#A>> { // pl.mbaracz.moneyer/Money|null[0]
+    final val absoluteValue // pl.mbaracz.moneyer/Money.absoluteValue|{}absoluteValue[0]
+        final fun <get-absoluteValue>(): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/Money.absoluteValue.<get-absoluteValue>|<get-absoluteValue>(){}[0]
+    final val currency // pl.mbaracz.moneyer/Money.currency|{}currency[0]
+        final fun <get-currency>(): #A // pl.mbaracz.moneyer/Money.currency.<get-currency>|<get-currency>(){}[0]
+    final val minorUnits // pl.mbaracz.moneyer/Money.minorUnits|{}minorUnits[0]
+        final fun <get-minorUnits>(): kotlin/Long // pl.mbaracz.moneyer/Money.minorUnits.<get-minorUnits>|<get-minorUnits>(){}[0]
+
+    final fun <#A1: pl.mbaracz.moneyer/Currency<#A1>> asOrNull(#A1): pl.mbaracz.moneyer/Money<#A1>? // pl.mbaracz.moneyer/Money.asOrNull|asOrNull(0:0){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]
+    final fun <#A1: pl.mbaracz.moneyer/Currency<#A1>> convert(pl.mbaracz.moneyer/Rate<#A, #A1>, pl.mbaracz.moneyer/Rounding): pl.mbaracz.moneyer/Money<#A1> // pl.mbaracz.moneyer/Money.convert|convert(pl.mbaracz.moneyer.Rate<1:0,0:0>;pl.mbaracz.moneyer.Rounding){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]
+    final fun allocate(kotlin.collections/List<kotlin/Long>): kotlin.collections/List<pl.mbaracz.moneyer/Money<#A>> // pl.mbaracz.moneyer/Money.allocate|allocate(kotlin.collections.List<kotlin.Long>){}[0]
+    final fun compareTo(pl.mbaracz.moneyer/Money<#A>): kotlin/Int // pl.mbaracz.moneyer/Money.compareTo|compareTo(pl.mbaracz.moneyer.Money<1:0>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // pl.mbaracz.moneyer/Money.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // pl.mbaracz.moneyer/Money.hashCode|hashCode(){}[0]
+    final fun isNegative(): kotlin/Boolean // pl.mbaracz.moneyer/Money.isNegative|isNegative(){}[0]
+    final fun isPositive(): kotlin/Boolean // pl.mbaracz.moneyer/Money.isPositive|isPositive(){}[0]
+    final fun isZero(): kotlin/Boolean // pl.mbaracz.moneyer/Money.isZero|isZero(){}[0]
+    final fun minus(pl.mbaracz.moneyer/Money<#A>): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/Money.minus|minus(pl.mbaracz.moneyer.Money<1:0>){}[0]
+    final fun multiply(kotlin/Long, kotlin/Long, pl.mbaracz.moneyer/Rounding): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/Money.multiply|multiply(kotlin.Long;kotlin.Long;pl.mbaracz.moneyer.Rounding){}[0]
+    final fun multiply(kotlin/String, pl.mbaracz.moneyer/Rounding): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/Money.multiply|multiply(kotlin.String;pl.mbaracz.moneyer.Rounding){}[0]
+    final fun plus(pl.mbaracz.moneyer/Money<#A>): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/Money.plus|plus(pl.mbaracz.moneyer.Money<1:0>){}[0]
+    final fun times(kotlin/Int): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/Money.times|times(kotlin.Int){}[0]
+    final fun times(kotlin/Long): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/Money.times|times(kotlin.Long){}[0]
+    final fun toString(): kotlin/String // pl.mbaracz.moneyer/Money.toString|toString(){}[0]
+    final fun unaryMinus(): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/Money.unaryMinus|unaryMinus(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // pl.mbaracz.moneyer/Money.Companion|null[0]
+        final fun <#A2: kotlin/Any?> serializer(kotlinx.serialization/KSerializer<#A2>): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/Money<#A2>> // pl.mbaracz.moneyer/Money.Companion.serializer|serializer(kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any?>}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/Money.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
+final class <#A: pl.mbaracz.moneyer/Currency<#A>> pl.mbaracz.moneyer/MoneySerializer : kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/Money<#A>> { // pl.mbaracz.moneyer/MoneySerializer|null[0]
+    constructor <init>(kotlinx.serialization/KSerializer<#A>) // pl.mbaracz.moneyer/MoneySerializer.<init>|<init>(kotlinx.serialization.KSerializer<1:0>){}[0]
+
+    final val descriptor // pl.mbaracz.moneyer/MoneySerializer.descriptor|{}descriptor[0]
+        final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // pl.mbaracz.moneyer/MoneySerializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+    final fun deserialize(kotlinx.serialization.encoding/Decoder): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/MoneySerializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+    final fun serialize(kotlinx.serialization.encoding/Encoder, pl.mbaracz.moneyer/Money<#A>) // pl.mbaracz.moneyer/MoneySerializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;pl.mbaracz.moneyer.Money<1:0>){}[0]
+}
+
+final class pl.mbaracz.moneyer/CurrencySet { // pl.mbaracz.moneyer/CurrencySet|null[0]
+    constructor <init>(kotlin/Array<out pl.mbaracz.moneyer/Currency<*>>...) // pl.mbaracz.moneyer/CurrencySet.<init>|<init>(kotlin.Array<out|pl.mbaracz.moneyer.Currency<*>>...){}[0]
+
+    final fun get(kotlin/String): pl.mbaracz.moneyer/Currency<*>? // pl.mbaracz.moneyer/CurrencySet.get|get(kotlin.String){}[0]
+    final fun plus(pl.mbaracz.moneyer/CurrencySet): pl.mbaracz.moneyer/CurrencySet // pl.mbaracz.moneyer/CurrencySet.plus|plus(pl.mbaracz.moneyer.CurrencySet){}[0]
+}
+
+final object pl.mbaracz.moneyer/AED : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/AED> { // pl.mbaracz.moneyer/AED|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/AED> // pl.mbaracz.moneyer/AED.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/AED.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/AFN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/AFN> { // pl.mbaracz.moneyer/AFN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/AFN> // pl.mbaracz.moneyer/AFN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/AFN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ALL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ALL> { // pl.mbaracz.moneyer/ALL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ALL> // pl.mbaracz.moneyer/ALL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ALL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/AMD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/AMD> { // pl.mbaracz.moneyer/AMD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/AMD> // pl.mbaracz.moneyer/AMD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/AMD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ANG : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ANG> { // pl.mbaracz.moneyer/ANG|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ANG> // pl.mbaracz.moneyer/ANG.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ANG.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/AOA : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/AOA> { // pl.mbaracz.moneyer/AOA|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/AOA> // pl.mbaracz.moneyer/AOA.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/AOA.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ARS : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ARS> { // pl.mbaracz.moneyer/ARS|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ARS> // pl.mbaracz.moneyer/ARS.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ARS.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/AUD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/AUD> { // pl.mbaracz.moneyer/AUD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/AUD> // pl.mbaracz.moneyer/AUD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/AUD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/AWG : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/AWG> { // pl.mbaracz.moneyer/AWG|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/AWG> // pl.mbaracz.moneyer/AWG.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/AWG.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/AZN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/AZN> { // pl.mbaracz.moneyer/AZN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/AZN> // pl.mbaracz.moneyer/AZN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/AZN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BAM : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BAM> { // pl.mbaracz.moneyer/BAM|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BAM> // pl.mbaracz.moneyer/BAM.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BAM.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BBD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BBD> { // pl.mbaracz.moneyer/BBD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BBD> // pl.mbaracz.moneyer/BBD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BBD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BDT : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BDT> { // pl.mbaracz.moneyer/BDT|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BDT> // pl.mbaracz.moneyer/BDT.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BDT.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BGN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BGN> { // pl.mbaracz.moneyer/BGN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BGN> // pl.mbaracz.moneyer/BGN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BGN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BHD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BHD> { // pl.mbaracz.moneyer/BHD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BHD> // pl.mbaracz.moneyer/BHD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BHD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BIF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BIF> { // pl.mbaracz.moneyer/BIF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BIF> // pl.mbaracz.moneyer/BIF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BIF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BMD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BMD> { // pl.mbaracz.moneyer/BMD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BMD> // pl.mbaracz.moneyer/BMD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BMD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BND : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BND> { // pl.mbaracz.moneyer/BND|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BND> // pl.mbaracz.moneyer/BND.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BND.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BOB : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BOB> { // pl.mbaracz.moneyer/BOB|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BOB> // pl.mbaracz.moneyer/BOB.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BOB.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BOV : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BOV> { // pl.mbaracz.moneyer/BOV|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BOV> // pl.mbaracz.moneyer/BOV.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BOV.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BRL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BRL> { // pl.mbaracz.moneyer/BRL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BRL> // pl.mbaracz.moneyer/BRL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BRL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BSD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BSD> { // pl.mbaracz.moneyer/BSD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BSD> // pl.mbaracz.moneyer/BSD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BSD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BTN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BTN> { // pl.mbaracz.moneyer/BTN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BTN> // pl.mbaracz.moneyer/BTN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BTN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BWP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BWP> { // pl.mbaracz.moneyer/BWP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BWP> // pl.mbaracz.moneyer/BWP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BWP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BYN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BYN> { // pl.mbaracz.moneyer/BYN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BYN> // pl.mbaracz.moneyer/BYN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BYN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BYR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BYR> { // pl.mbaracz.moneyer/BYR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BYR> // pl.mbaracz.moneyer/BYR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BYR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/BZD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/BZD> { // pl.mbaracz.moneyer/BZD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/BZD> // pl.mbaracz.moneyer/BZD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/BZD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CAD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CAD> { // pl.mbaracz.moneyer/CAD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CAD> // pl.mbaracz.moneyer/CAD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CAD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CDF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CDF> { // pl.mbaracz.moneyer/CDF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CDF> // pl.mbaracz.moneyer/CDF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CDF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CHE : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CHE> { // pl.mbaracz.moneyer/CHE|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CHE> // pl.mbaracz.moneyer/CHE.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CHE.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CHF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CHF> { // pl.mbaracz.moneyer/CHF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CHF> // pl.mbaracz.moneyer/CHF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CHF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CHW : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CHW> { // pl.mbaracz.moneyer/CHW|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CHW> // pl.mbaracz.moneyer/CHW.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CHW.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CLF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CLF> { // pl.mbaracz.moneyer/CLF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CLF> // pl.mbaracz.moneyer/CLF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CLF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CLP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CLP> { // pl.mbaracz.moneyer/CLP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CLP> // pl.mbaracz.moneyer/CLP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CLP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CNY : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CNY> { // pl.mbaracz.moneyer/CNY|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CNY> // pl.mbaracz.moneyer/CNY.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CNY.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/COP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/COP> { // pl.mbaracz.moneyer/COP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/COP> // pl.mbaracz.moneyer/COP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/COP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/COU : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/COU> { // pl.mbaracz.moneyer/COU|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/COU> // pl.mbaracz.moneyer/COU.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/COU.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CRC : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CRC> { // pl.mbaracz.moneyer/CRC|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CRC> // pl.mbaracz.moneyer/CRC.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CRC.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CUC : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CUC> { // pl.mbaracz.moneyer/CUC|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CUC> // pl.mbaracz.moneyer/CUC.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CUC.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CUP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CUP> { // pl.mbaracz.moneyer/CUP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CUP> // pl.mbaracz.moneyer/CUP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CUP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CVE : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CVE> { // pl.mbaracz.moneyer/CVE|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CVE> // pl.mbaracz.moneyer/CVE.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CVE.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/CZK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/CZK> { // pl.mbaracz.moneyer/CZK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/CZK> // pl.mbaracz.moneyer/CZK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/CZK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/DJF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/DJF> { // pl.mbaracz.moneyer/DJF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/DJF> // pl.mbaracz.moneyer/DJF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/DJF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/DKK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/DKK> { // pl.mbaracz.moneyer/DKK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/DKK> // pl.mbaracz.moneyer/DKK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/DKK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/DOP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/DOP> { // pl.mbaracz.moneyer/DOP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/DOP> // pl.mbaracz.moneyer/DOP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/DOP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/DZD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/DZD> { // pl.mbaracz.moneyer/DZD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/DZD> // pl.mbaracz.moneyer/DZD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/DZD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/EGP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/EGP> { // pl.mbaracz.moneyer/EGP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/EGP> // pl.mbaracz.moneyer/EGP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/EGP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ERN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ERN> { // pl.mbaracz.moneyer/ERN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ERN> // pl.mbaracz.moneyer/ERN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ERN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ETB : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ETB> { // pl.mbaracz.moneyer/ETB|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ETB> // pl.mbaracz.moneyer/ETB.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ETB.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/EUR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/EUR> { // pl.mbaracz.moneyer/EUR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/EUR> // pl.mbaracz.moneyer/EUR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/EUR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/FJD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/FJD> { // pl.mbaracz.moneyer/FJD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/FJD> // pl.mbaracz.moneyer/FJD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/FJD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/FKP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/FKP> { // pl.mbaracz.moneyer/FKP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/FKP> // pl.mbaracz.moneyer/FKP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/FKP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/GBP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/GBP> { // pl.mbaracz.moneyer/GBP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/GBP> // pl.mbaracz.moneyer/GBP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/GBP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/GEL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/GEL> { // pl.mbaracz.moneyer/GEL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/GEL> // pl.mbaracz.moneyer/GEL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/GEL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/GHS : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/GHS> { // pl.mbaracz.moneyer/GHS|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/GHS> // pl.mbaracz.moneyer/GHS.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/GHS.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/GIP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/GIP> { // pl.mbaracz.moneyer/GIP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/GIP> // pl.mbaracz.moneyer/GIP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/GIP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/GMD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/GMD> { // pl.mbaracz.moneyer/GMD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/GMD> // pl.mbaracz.moneyer/GMD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/GMD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/GNF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/GNF> { // pl.mbaracz.moneyer/GNF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/GNF> // pl.mbaracz.moneyer/GNF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/GNF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/GTQ : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/GTQ> { // pl.mbaracz.moneyer/GTQ|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/GTQ> // pl.mbaracz.moneyer/GTQ.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/GTQ.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/GYD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/GYD> { // pl.mbaracz.moneyer/GYD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/GYD> // pl.mbaracz.moneyer/GYD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/GYD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/HKD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/HKD> { // pl.mbaracz.moneyer/HKD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/HKD> // pl.mbaracz.moneyer/HKD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/HKD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/HNL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/HNL> { // pl.mbaracz.moneyer/HNL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/HNL> // pl.mbaracz.moneyer/HNL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/HNL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/HRK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/HRK> { // pl.mbaracz.moneyer/HRK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/HRK> // pl.mbaracz.moneyer/HRK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/HRK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/HTG : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/HTG> { // pl.mbaracz.moneyer/HTG|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/HTG> // pl.mbaracz.moneyer/HTG.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/HTG.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/HUF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/HUF> { // pl.mbaracz.moneyer/HUF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/HUF> // pl.mbaracz.moneyer/HUF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/HUF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/IDR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/IDR> { // pl.mbaracz.moneyer/IDR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/IDR> // pl.mbaracz.moneyer/IDR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/IDR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ILS : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ILS> { // pl.mbaracz.moneyer/ILS|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ILS> // pl.mbaracz.moneyer/ILS.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ILS.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/INR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/INR> { // pl.mbaracz.moneyer/INR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/INR> // pl.mbaracz.moneyer/INR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/INR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/IQD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/IQD> { // pl.mbaracz.moneyer/IQD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/IQD> // pl.mbaracz.moneyer/IQD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/IQD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/IRR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/IRR> { // pl.mbaracz.moneyer/IRR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/IRR> // pl.mbaracz.moneyer/IRR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/IRR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ISK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ISK> { // pl.mbaracz.moneyer/ISK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ISK> // pl.mbaracz.moneyer/ISK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ISK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/JMD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/JMD> { // pl.mbaracz.moneyer/JMD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/JMD> // pl.mbaracz.moneyer/JMD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/JMD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/JOD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/JOD> { // pl.mbaracz.moneyer/JOD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/JOD> // pl.mbaracz.moneyer/JOD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/JOD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/JPY : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/JPY> { // pl.mbaracz.moneyer/JPY|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/JPY> // pl.mbaracz.moneyer/JPY.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/JPY.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KES : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KES> { // pl.mbaracz.moneyer/KES|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KES> // pl.mbaracz.moneyer/KES.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KES.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KGS : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KGS> { // pl.mbaracz.moneyer/KGS|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KGS> // pl.mbaracz.moneyer/KGS.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KGS.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KHR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KHR> { // pl.mbaracz.moneyer/KHR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KHR> // pl.mbaracz.moneyer/KHR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KHR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KMF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KMF> { // pl.mbaracz.moneyer/KMF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KMF> // pl.mbaracz.moneyer/KMF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KMF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KPW : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KPW> { // pl.mbaracz.moneyer/KPW|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KPW> // pl.mbaracz.moneyer/KPW.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KPW.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KRW : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KRW> { // pl.mbaracz.moneyer/KRW|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KRW> // pl.mbaracz.moneyer/KRW.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KRW.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KWD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KWD> { // pl.mbaracz.moneyer/KWD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KWD> // pl.mbaracz.moneyer/KWD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KWD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KYD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KYD> { // pl.mbaracz.moneyer/KYD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KYD> // pl.mbaracz.moneyer/KYD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KYD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/KZT : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/KZT> { // pl.mbaracz.moneyer/KZT|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/KZT> // pl.mbaracz.moneyer/KZT.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/KZT.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/LAK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/LAK> { // pl.mbaracz.moneyer/LAK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/LAK> // pl.mbaracz.moneyer/LAK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/LAK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/LBP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/LBP> { // pl.mbaracz.moneyer/LBP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/LBP> // pl.mbaracz.moneyer/LBP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/LBP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/LKR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/LKR> { // pl.mbaracz.moneyer/LKR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/LKR> // pl.mbaracz.moneyer/LKR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/LKR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/LRD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/LRD> { // pl.mbaracz.moneyer/LRD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/LRD> // pl.mbaracz.moneyer/LRD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/LRD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/LSL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/LSL> { // pl.mbaracz.moneyer/LSL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/LSL> // pl.mbaracz.moneyer/LSL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/LSL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/LYD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/LYD> { // pl.mbaracz.moneyer/LYD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/LYD> // pl.mbaracz.moneyer/LYD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/LYD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MAD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MAD> { // pl.mbaracz.moneyer/MAD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MAD> // pl.mbaracz.moneyer/MAD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MAD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MDL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MDL> { // pl.mbaracz.moneyer/MDL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MDL> // pl.mbaracz.moneyer/MDL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MDL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MGA : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MGA> { // pl.mbaracz.moneyer/MGA|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MGA> // pl.mbaracz.moneyer/MGA.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MGA.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MKD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MKD> { // pl.mbaracz.moneyer/MKD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MKD> // pl.mbaracz.moneyer/MKD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MKD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MMK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MMK> { // pl.mbaracz.moneyer/MMK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MMK> // pl.mbaracz.moneyer/MMK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MMK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MNT : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MNT> { // pl.mbaracz.moneyer/MNT|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MNT> // pl.mbaracz.moneyer/MNT.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MNT.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MOP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MOP> { // pl.mbaracz.moneyer/MOP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MOP> // pl.mbaracz.moneyer/MOP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MOP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MRO : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MRO> { // pl.mbaracz.moneyer/MRO|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MRO> // pl.mbaracz.moneyer/MRO.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MRO.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MRU : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MRU> { // pl.mbaracz.moneyer/MRU|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MRU> // pl.mbaracz.moneyer/MRU.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MRU.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MUR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MUR> { // pl.mbaracz.moneyer/MUR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MUR> // pl.mbaracz.moneyer/MUR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MUR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MVR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MVR> { // pl.mbaracz.moneyer/MVR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MVR> // pl.mbaracz.moneyer/MVR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MVR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MWK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MWK> { // pl.mbaracz.moneyer/MWK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MWK> // pl.mbaracz.moneyer/MWK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MWK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MXN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MXN> { // pl.mbaracz.moneyer/MXN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MXN> // pl.mbaracz.moneyer/MXN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MXN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MXV : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MXV> { // pl.mbaracz.moneyer/MXV|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MXV> // pl.mbaracz.moneyer/MXV.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MXV.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MYR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MYR> { // pl.mbaracz.moneyer/MYR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MYR> // pl.mbaracz.moneyer/MYR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MYR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/MZN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/MZN> { // pl.mbaracz.moneyer/MZN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/MZN> // pl.mbaracz.moneyer/MZN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/MZN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/NAD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/NAD> { // pl.mbaracz.moneyer/NAD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/NAD> // pl.mbaracz.moneyer/NAD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/NAD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/NGN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/NGN> { // pl.mbaracz.moneyer/NGN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/NGN> // pl.mbaracz.moneyer/NGN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/NGN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/NIO : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/NIO> { // pl.mbaracz.moneyer/NIO|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/NIO> // pl.mbaracz.moneyer/NIO.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/NIO.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/NOK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/NOK> { // pl.mbaracz.moneyer/NOK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/NOK> // pl.mbaracz.moneyer/NOK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/NOK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/NPR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/NPR> { // pl.mbaracz.moneyer/NPR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/NPR> // pl.mbaracz.moneyer/NPR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/NPR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/NZD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/NZD> { // pl.mbaracz.moneyer/NZD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/NZD> // pl.mbaracz.moneyer/NZD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/NZD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/OMR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/OMR> { // pl.mbaracz.moneyer/OMR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/OMR> // pl.mbaracz.moneyer/OMR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/OMR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/PAB : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/PAB> { // pl.mbaracz.moneyer/PAB|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/PAB> // pl.mbaracz.moneyer/PAB.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/PAB.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/PEN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/PEN> { // pl.mbaracz.moneyer/PEN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/PEN> // pl.mbaracz.moneyer/PEN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/PEN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/PGK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/PGK> { // pl.mbaracz.moneyer/PGK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/PGK> // pl.mbaracz.moneyer/PGK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/PGK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/PHP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/PHP> { // pl.mbaracz.moneyer/PHP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/PHP> // pl.mbaracz.moneyer/PHP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/PHP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/PKR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/PKR> { // pl.mbaracz.moneyer/PKR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/PKR> // pl.mbaracz.moneyer/PKR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/PKR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/PLN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/PLN> { // pl.mbaracz.moneyer/PLN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/PLN> // pl.mbaracz.moneyer/PLN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/PLN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/PYG : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/PYG> { // pl.mbaracz.moneyer/PYG|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/PYG> // pl.mbaracz.moneyer/PYG.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/PYG.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/QAR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/QAR> { // pl.mbaracz.moneyer/QAR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/QAR> // pl.mbaracz.moneyer/QAR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/QAR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/RON : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/RON> { // pl.mbaracz.moneyer/RON|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/RON> // pl.mbaracz.moneyer/RON.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/RON.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/RSD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/RSD> { // pl.mbaracz.moneyer/RSD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/RSD> // pl.mbaracz.moneyer/RSD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/RSD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/RUB : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/RUB> { // pl.mbaracz.moneyer/RUB|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/RUB> // pl.mbaracz.moneyer/RUB.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/RUB.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/RWF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/RWF> { // pl.mbaracz.moneyer/RWF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/RWF> // pl.mbaracz.moneyer/RWF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/RWF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SAR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SAR> { // pl.mbaracz.moneyer/SAR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SAR> // pl.mbaracz.moneyer/SAR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SAR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SBD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SBD> { // pl.mbaracz.moneyer/SBD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SBD> // pl.mbaracz.moneyer/SBD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SBD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SCR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SCR> { // pl.mbaracz.moneyer/SCR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SCR> // pl.mbaracz.moneyer/SCR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SCR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SDG : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SDG> { // pl.mbaracz.moneyer/SDG|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SDG> // pl.mbaracz.moneyer/SDG.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SDG.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SEK : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SEK> { // pl.mbaracz.moneyer/SEK|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SEK> // pl.mbaracz.moneyer/SEK.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SEK.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SGD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SGD> { // pl.mbaracz.moneyer/SGD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SGD> // pl.mbaracz.moneyer/SGD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SGD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SHP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SHP> { // pl.mbaracz.moneyer/SHP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SHP> // pl.mbaracz.moneyer/SHP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SHP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SLE : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SLE> { // pl.mbaracz.moneyer/SLE|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SLE> // pl.mbaracz.moneyer/SLE.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SLE.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SLL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SLL> { // pl.mbaracz.moneyer/SLL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SLL> // pl.mbaracz.moneyer/SLL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SLL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SOS : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SOS> { // pl.mbaracz.moneyer/SOS|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SOS> // pl.mbaracz.moneyer/SOS.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SOS.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SRD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SRD> { // pl.mbaracz.moneyer/SRD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SRD> // pl.mbaracz.moneyer/SRD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SRD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SSP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SSP> { // pl.mbaracz.moneyer/SSP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SSP> // pl.mbaracz.moneyer/SSP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SSP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/STD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/STD> { // pl.mbaracz.moneyer/STD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/STD> // pl.mbaracz.moneyer/STD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/STD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/STN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/STN> { // pl.mbaracz.moneyer/STN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/STN> // pl.mbaracz.moneyer/STN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/STN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SVC : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SVC> { // pl.mbaracz.moneyer/SVC|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SVC> // pl.mbaracz.moneyer/SVC.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SVC.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SYP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SYP> { // pl.mbaracz.moneyer/SYP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SYP> // pl.mbaracz.moneyer/SYP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SYP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/SZL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/SZL> { // pl.mbaracz.moneyer/SZL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/SZL> // pl.mbaracz.moneyer/SZL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/SZL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/THB : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/THB> { // pl.mbaracz.moneyer/THB|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/THB> // pl.mbaracz.moneyer/THB.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/THB.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/TJS : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/TJS> { // pl.mbaracz.moneyer/TJS|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/TJS> // pl.mbaracz.moneyer/TJS.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/TJS.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/TMT : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/TMT> { // pl.mbaracz.moneyer/TMT|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/TMT> // pl.mbaracz.moneyer/TMT.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/TMT.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/TND : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/TND> { // pl.mbaracz.moneyer/TND|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/TND> // pl.mbaracz.moneyer/TND.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/TND.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/TOP : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/TOP> { // pl.mbaracz.moneyer/TOP|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/TOP> // pl.mbaracz.moneyer/TOP.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/TOP.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/TRY : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/TRY> { // pl.mbaracz.moneyer/TRY|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/TRY> // pl.mbaracz.moneyer/TRY.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/TRY.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/TTD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/TTD> { // pl.mbaracz.moneyer/TTD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/TTD> // pl.mbaracz.moneyer/TTD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/TTD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/TWD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/TWD> { // pl.mbaracz.moneyer/TWD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/TWD> // pl.mbaracz.moneyer/TWD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/TWD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/TZS : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/TZS> { // pl.mbaracz.moneyer/TZS|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/TZS> // pl.mbaracz.moneyer/TZS.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/TZS.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/UAH : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/UAH> { // pl.mbaracz.moneyer/UAH|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/UAH> // pl.mbaracz.moneyer/UAH.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/UAH.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/UGX : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/UGX> { // pl.mbaracz.moneyer/UGX|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/UGX> // pl.mbaracz.moneyer/UGX.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/UGX.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/USD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/USD> { // pl.mbaracz.moneyer/USD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/USD> // pl.mbaracz.moneyer/USD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/USD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/USN : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/USN> { // pl.mbaracz.moneyer/USN|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/USN> // pl.mbaracz.moneyer/USN.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/USN.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/UYI : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/UYI> { // pl.mbaracz.moneyer/UYI|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/UYI> // pl.mbaracz.moneyer/UYI.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/UYI.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/UYU : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/UYU> { // pl.mbaracz.moneyer/UYU|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/UYU> // pl.mbaracz.moneyer/UYU.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/UYU.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/UYW : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/UYW> { // pl.mbaracz.moneyer/UYW|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/UYW> // pl.mbaracz.moneyer/UYW.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/UYW.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/UZS : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/UZS> { // pl.mbaracz.moneyer/UZS|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/UZS> // pl.mbaracz.moneyer/UZS.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/UZS.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/VED : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/VED> { // pl.mbaracz.moneyer/VED|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/VED> // pl.mbaracz.moneyer/VED.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/VED.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/VEF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/VEF> { // pl.mbaracz.moneyer/VEF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/VEF> // pl.mbaracz.moneyer/VEF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/VEF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/VES : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/VES> { // pl.mbaracz.moneyer/VES|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/VES> // pl.mbaracz.moneyer/VES.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/VES.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/VND : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/VND> { // pl.mbaracz.moneyer/VND|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/VND> // pl.mbaracz.moneyer/VND.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/VND.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/VUV : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/VUV> { // pl.mbaracz.moneyer/VUV|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/VUV> // pl.mbaracz.moneyer/VUV.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/VUV.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/WST : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/WST> { // pl.mbaracz.moneyer/WST|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/WST> // pl.mbaracz.moneyer/WST.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/WST.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/XAD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/XAD> { // pl.mbaracz.moneyer/XAD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/XAD> // pl.mbaracz.moneyer/XAD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/XAD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/XAF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/XAF> { // pl.mbaracz.moneyer/XAF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/XAF> // pl.mbaracz.moneyer/XAF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/XAF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/XCD : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/XCD> { // pl.mbaracz.moneyer/XCD|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/XCD> // pl.mbaracz.moneyer/XCD.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/XCD.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/XCG : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/XCG> { // pl.mbaracz.moneyer/XCG|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/XCG> // pl.mbaracz.moneyer/XCG.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/XCG.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/XOF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/XOF> { // pl.mbaracz.moneyer/XOF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/XOF> // pl.mbaracz.moneyer/XOF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/XOF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/XPF : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/XPF> { // pl.mbaracz.moneyer/XPF|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/XPF> // pl.mbaracz.moneyer/XPF.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/XPF.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/YER : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/YER> { // pl.mbaracz.moneyer/YER|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/YER> // pl.mbaracz.moneyer/YER.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/YER.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ZAR : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ZAR> { // pl.mbaracz.moneyer/ZAR|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ZAR> // pl.mbaracz.moneyer/ZAR.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ZAR.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ZMW : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ZMW> { // pl.mbaracz.moneyer/ZMW|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ZMW> // pl.mbaracz.moneyer/ZMW.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ZMW.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ZWG : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ZWG> { // pl.mbaracz.moneyer/ZWG|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ZWG> // pl.mbaracz.moneyer/ZWG.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ZWG.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final object pl.mbaracz.moneyer/ZWL : kotlinx.serialization.internal/SerializerFactory, pl.mbaracz.moneyer/Currency<pl.mbaracz.moneyer/ZWL> { // pl.mbaracz.moneyer/ZWL|null[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<pl.mbaracz.moneyer/ZWL> // pl.mbaracz.moneyer/ZWL.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // pl.mbaracz.moneyer/ZWL.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+}
+
+final val pl.mbaracz.moneyer/isoCurrencies // pl.mbaracz.moneyer/isoCurrencies|{}isoCurrencies[0]
+    final fun <get-isoCurrencies>(): pl.mbaracz.moneyer/CurrencySet // pl.mbaracz.moneyer/isoCurrencies.<get-isoCurrencies>|<get-isoCurrencies>(){}[0]
+
+final fun (pl.mbaracz.moneyer/CurrencySet).pl.mbaracz.moneyer/serializersModule(): kotlinx.serialization.modules/SerializersModule // pl.mbaracz.moneyer/serializersModule|serializersModule@pl.mbaracz.moneyer.CurrencySet(){}[0]
+final fun <#A: pl.mbaracz.moneyer/Currency<#A>> (#A).pl.mbaracz.moneyer/invoke(kotlin/Int): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/invoke|invoke@0:0(kotlin.Int){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]
+final fun <#A: pl.mbaracz.moneyer/Currency<#A>> (#A).pl.mbaracz.moneyer/invoke(kotlin/Long): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/invoke|invoke@0:0(kotlin.Long){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]
+final fun <#A: pl.mbaracz.moneyer/Currency<#A>> (kotlin.collections/Iterable<pl.mbaracz.moneyer/Money<#A>>).pl.mbaracz.moneyer/sum(#A): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/sum|sum@kotlin.collections.Iterable<pl.mbaracz.moneyer.Money<0:0>>(0:0){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]
+final fun <#A: pl.mbaracz.moneyer/Currency<#A>> (pl.mbaracz.moneyer/Currency<#A>).pl.mbaracz.moneyer/ofMinorUnits(kotlin/Long): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/ofMinorUnits|ofMinorUnits@pl.mbaracz.moneyer.Currency<0:0>(kotlin.Long){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]
+final fun <#A: pl.mbaracz.moneyer/Currency<#A>> (pl.mbaracz.moneyer/Currency<#A>).pl.mbaracz.moneyer/parse(kotlin/String, pl.mbaracz.moneyer/Rounding): pl.mbaracz.moneyer/Money<#A> // pl.mbaracz.moneyer/parse|parse@pl.mbaracz.moneyer.Currency<0:0>(kotlin.String;pl.mbaracz.moneyer.Rounding){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]
+final fun <#A: pl.mbaracz.moneyer/Currency<#A>> (pl.mbaracz.moneyer/Currency<#A>).pl.mbaracz.moneyer/parseOrNull(kotlin/String, pl.mbaracz.moneyer/Rounding): pl.mbaracz.moneyer/Money<#A>? // pl.mbaracz.moneyer/parseOrNull|parseOrNull@pl.mbaracz.moneyer.Currency<0:0>(kotlin.String;pl.mbaracz.moneyer.Rounding){0§<pl.mbaracz.moneyer.Currency<0:0>>}[0]

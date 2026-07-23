@@ -1,0 +1,988 @@
+public final class pl/mbaracz/moneyer/AED : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/AED;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/AFN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/AFN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ALL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ALL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/AMD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/AMD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ANG : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ANG;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/AOA : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/AOA;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ARS : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ARS;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/AUD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/AUD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/AWG : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/AWG;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/AZN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/AZN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BAM : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BAM;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BBD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BBD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BDT : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BDT;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BGN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BGN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BHD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BHD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BIF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BIF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BMD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BMD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BND : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BND;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BOB : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BOB;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BOV : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BOV;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BRL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BRL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BSD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BSD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BTN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BTN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BWP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BWP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BYN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BYN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BYR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BYR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BZD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/BZD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/BigDecimalKt {
+	public static final fun ofBigDecimal (Lpl/mbaracz/moneyer/Currency;Ljava/math/BigDecimal;Lpl/mbaracz/moneyer/Rounding;)Lpl/mbaracz/moneyer/Money;
+	public static final fun toBigDecimal (Lpl/mbaracz/moneyer/Money;)Ljava/math/BigDecimal;
+}
+
+public final class pl/mbaracz/moneyer/CAD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CAD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CDF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CDF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CHE : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CHE;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CHF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CHF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CHW : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CHW;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CLF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CLF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CLP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CLP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CNY : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CNY;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/COP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/COP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/COU : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/COU;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CRC : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CRC;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CUC : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CUC;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CUP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CUP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CVE : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CVE;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/CZK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/CZK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class pl/mbaracz/moneyer/Currency {
+	public static final field Companion Lpl/mbaracz/moneyer/Currency$Companion;
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getFractionDigits ()I
+	public final fun hashCode ()I
+	public final fun toString ()Ljava/lang/String;
+}
+
+public final class pl/mbaracz/moneyer/Currency$Companion {
+	public final fun serializer (Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class pl/mbaracz/moneyer/CurrencySerializer : kotlinx/serialization/KSerializer {
+	public fun <init> (Lpl/mbaracz/moneyer/Currency;)V
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lpl/mbaracz/moneyer/Currency;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lpl/mbaracz/moneyer/Currency;)V
+}
+
+public final class pl/mbaracz/moneyer/CurrencySet {
+	public fun <init> ([Lpl/mbaracz/moneyer/Currency;)V
+	public final fun get (Ljava/lang/String;)Lpl/mbaracz/moneyer/Currency;
+	public final fun plus (Lpl/mbaracz/moneyer/CurrencySet;)Lpl/mbaracz/moneyer/CurrencySet;
+}
+
+public final class pl/mbaracz/moneyer/DJF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/DJF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/DKK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/DKK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/DOP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/DOP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/DZD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/DZD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/EGP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/EGP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ERN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ERN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ETB : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ETB;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/EUR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/EUR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/FJD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/FJD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/FKP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/FKP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/GBP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/GBP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/GEL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/GEL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/GHS : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/GHS;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/GIP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/GIP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/GMD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/GMD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/GNF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/GNF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/GTQ : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/GTQ;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/GYD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/GYD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/HKD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/HKD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/HNL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/HNL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/HRK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/HRK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/HTG : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/HTG;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/HUF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/HUF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/IDR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/IDR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ILS : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ILS;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/INR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/INR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/IQD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/IQD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/IRR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/IRR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ISK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ISK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/IsoCurrenciesKt {
+	public static final fun getIsoCurrencies ()Lpl/mbaracz/moneyer/CurrencySet;
+}
+
+public final class pl/mbaracz/moneyer/JMD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/JMD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/JOD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/JOD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/JPY : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/JPY;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KES : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KES;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KGS : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KGS;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KHR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KHR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KMF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KMF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KPW : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KPW;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KRW : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KRW;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KWD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KWD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KYD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KYD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/KZT : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/KZT;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/LAK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/LAK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/LBP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/LBP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/LKR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/LKR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/LRD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/LRD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/LSL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/LSL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/LYD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/LYD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MAD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MAD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MDL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MDL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MGA : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MGA;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MKD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MKD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MMK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MMK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MNT : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MNT;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MOP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MOP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MRO : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MRO;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MRU : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MRU;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MUR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MUR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MVR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MVR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MWK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MWK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MXN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MXN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MXV : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MXV;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MYR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MYR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MZN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/MZN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/Money : java/lang/Comparable {
+	public static final field Companion Lpl/mbaracz/moneyer/Money$Companion;
+	public final fun allocate (Ljava/util/List;)Ljava/util/List;
+	public final fun asOrNull (Lpl/mbaracz/moneyer/Currency;)Lpl/mbaracz/moneyer/Money;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo (Lpl/mbaracz/moneyer/Money;)I
+	public final fun convert (Lpl/mbaracz/moneyer/Rate;Lpl/mbaracz/moneyer/Rounding;)Lpl/mbaracz/moneyer/Money;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAbsoluteValue ()Lpl/mbaracz/moneyer/Money;
+	public final fun getCurrency ()Lpl/mbaracz/moneyer/Currency;
+	public final fun getMinorUnits ()J
+	public fun hashCode ()I
+	public final fun isNegative ()Z
+	public final fun isPositive ()Z
+	public final fun isZero ()Z
+	public final fun minus (Lpl/mbaracz/moneyer/Money;)Lpl/mbaracz/moneyer/Money;
+	public final fun multiply (JJLpl/mbaracz/moneyer/Rounding;)Lpl/mbaracz/moneyer/Money;
+	public final fun multiply (Ljava/lang/String;Lpl/mbaracz/moneyer/Rounding;)Lpl/mbaracz/moneyer/Money;
+	public final fun plus (Lpl/mbaracz/moneyer/Money;)Lpl/mbaracz/moneyer/Money;
+	public final fun times (I)Lpl/mbaracz/moneyer/Money;
+	public final fun times (J)Lpl/mbaracz/moneyer/Money;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lpl/mbaracz/moneyer/Money;
+}
+
+public final class pl/mbaracz/moneyer/Money$Companion {
+	public final fun serializer (Lkotlinx/serialization/KSerializer;)Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/MoneyKt {
+	public static final fun invoke (Lpl/mbaracz/moneyer/Currency;I)Lpl/mbaracz/moneyer/Money;
+	public static final fun invoke (Lpl/mbaracz/moneyer/Currency;J)Lpl/mbaracz/moneyer/Money;
+	public static final fun ofMinorUnits (Lpl/mbaracz/moneyer/Currency;J)Lpl/mbaracz/moneyer/Money;
+	public static final fun parse (Lpl/mbaracz/moneyer/Currency;Ljava/lang/String;Lpl/mbaracz/moneyer/Rounding;)Lpl/mbaracz/moneyer/Money;
+	public static final fun parseOrNull (Lpl/mbaracz/moneyer/Currency;Ljava/lang/String;Lpl/mbaracz/moneyer/Rounding;)Lpl/mbaracz/moneyer/Money;
+	public static final fun sum (Ljava/lang/Iterable;Lpl/mbaracz/moneyer/Currency;)Lpl/mbaracz/moneyer/Money;
+}
+
+public final class pl/mbaracz/moneyer/MoneySerializer : kotlinx/serialization/KSerializer {
+	public fun <init> (Lkotlinx/serialization/KSerializer;)V
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lpl/mbaracz/moneyer/Money;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lpl/mbaracz/moneyer/Money;)V
+}
+
+public final class pl/mbaracz/moneyer/NAD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/NAD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/NGN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/NGN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/NIO : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/NIO;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/NOK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/NOK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/NPR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/NPR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/NZD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/NZD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/OMR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/OMR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/PAB : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/PAB;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/PEN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/PEN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/PGK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/PGK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/PHP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/PHP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/PKR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/PKR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/PLN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/PLN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/PYG : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/PYG;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/QAR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/QAR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/RON : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/RON;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/RSD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/RSD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/RUB : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/RUB;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/RWF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/RWF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/Rate {
+	public fun <init> (Lpl/mbaracz/moneyer/Currency;Lpl/mbaracz/moneyer/Currency;JJ)V
+	public fun <init> (Lpl/mbaracz/moneyer/Currency;Lpl/mbaracz/moneyer/Currency;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun inverse ()Lpl/mbaracz/moneyer/Rate;
+	public final fun times (Lpl/mbaracz/moneyer/Rate;)Lpl/mbaracz/moneyer/Rate;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class pl/mbaracz/moneyer/Rounding : java/lang/Enum {
+	public static final field Ceiling Lpl/mbaracz/moneyer/Rounding;
+	public static final field Down Lpl/mbaracz/moneyer/Rounding;
+	public static final field Floor Lpl/mbaracz/moneyer/Rounding;
+	public static final field HalfDown Lpl/mbaracz/moneyer/Rounding;
+	public static final field HalfEven Lpl/mbaracz/moneyer/Rounding;
+	public static final field HalfUp Lpl/mbaracz/moneyer/Rounding;
+	public static final field Unnecessary Lpl/mbaracz/moneyer/Rounding;
+	public static final field Up Lpl/mbaracz/moneyer/Rounding;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lpl/mbaracz/moneyer/Rounding;
+	public static fun values ()[Lpl/mbaracz/moneyer/Rounding;
+}
+
+public final class pl/mbaracz/moneyer/SAR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SAR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SBD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SBD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SCR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SCR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SDG : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SDG;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SEK : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SEK;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SGD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SGD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SHP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SHP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SLE : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SLE;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SLL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SLL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SOS : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SOS;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SRD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SRD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SSP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SSP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/STD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/STD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/STN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/STN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SVC : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SVC;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SYP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SYP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SZL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/SZL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/SerializersModuleKt {
+	public static final fun serializersModule (Lpl/mbaracz/moneyer/CurrencySet;)Lkotlinx/serialization/modules/SerializersModule;
+}
+
+public final class pl/mbaracz/moneyer/THB : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/THB;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/TJS : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/TJS;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/TMT : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/TMT;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/TND : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/TND;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/TOP : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/TOP;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/TRY : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/TRY;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/TTD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/TTD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/TWD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/TWD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/TZS : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/TZS;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/UAH : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/UAH;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/UGX : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/UGX;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/USD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/USD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/USN : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/USN;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/UYI : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/UYI;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/UYU : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/UYU;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/UYW : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/UYW;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/UZS : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/UZS;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/VED : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/VED;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/VEF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/VEF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/VES : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/VES;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/VND : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/VND;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/VUV : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/VUV;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/WST : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/WST;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/XAD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/XAD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/XAF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/XAF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/XCD : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/XCD;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/XCG : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/XCG;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/XOF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/XOF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/XPF : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/XPF;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/YER : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/YER;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ZAR : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ZAR;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ZMW : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ZMW;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ZWG : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ZWG;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class pl/mbaracz/moneyer/ZWL : pl/mbaracz/moneyer/Currency {
+	public static final field INSTANCE Lpl/mbaracz/moneyer/ZWL;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+

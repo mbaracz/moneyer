@@ -14,5 +14,5 @@ Unmodified copies of the lists published by SIX, the ISO 4217 maintenance agency
 
 1. Replace `list-one.xml` and `list-three.xml`, and correct the dates in the table.
 2. Run `./gradlew :iso-currency-generator:run`. It rewrites `IsoCurrencies.kt` in the library and `docs/iso-currencies.md`.
-3. Read the diff. A currency is never removed, so that old records stay readable.
+3. Run `./gradlew updateKotlinAbi` and read the diff of the files in `moneyer/api`. A currency is never removed, so that old records stay readable.
 4. When a currency was withdrawn, add it to the list in `GeneratorTest`.
