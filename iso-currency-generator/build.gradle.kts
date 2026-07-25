@@ -3,7 +3,12 @@ plugins {
     application
 }
 
-kotlin { compilerOptions { allWarningsAsErrors = true } }
+kotlin {
+    compilerOptions {
+        allWarningsAsErrors = true
+        freeCompilerArgs.add("-Xreturn-value-checker=full")
+    }
+}
 
 // `./gradlew :iso-currency-generator:run` rewrites the generated files
 application { mainClass = "pl.mbaracz.moneyer.generator.MainKt" }

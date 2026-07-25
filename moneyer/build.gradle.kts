@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalAbiValidation::class)
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -11,9 +13,12 @@ group = "pl.mbaracz"
 kotlin {
     explicitApi()
 
-    @OptIn(ExperimentalAbiValidation::class) abiValidation()
+    abiValidation()
 
-    compilerOptions { allWarningsAsErrors = true }
+    compilerOptions {
+        allWarningsAsErrors = true
+        freeCompilerArgs.add("-Xreturn-value-checker=full")
+    }
 
     jvm {
         compilerOptions {
