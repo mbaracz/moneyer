@@ -2,12 +2,14 @@
 kotlin = "2.4.0"
 kotlinx-serialization = "1.11.0"
 ktfmt = "0.63"
+moneyer = "1.0.0"
 spotless = "8.6.0"
 
 [libraries]
 kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+moneyer = { module = "pl.mbaracz:moneyer", version.ref = "moneyer" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

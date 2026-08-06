@@ -7,11 +7,21 @@ plugins {
 
 spotless {
     kotlin {
-        target("*/src/**/*.kt")
+        target("*/src/**/*.kt", "consumer/*/src/**/*.kt")
         ktfmt(libs.versions.ktfmt.get()).kotlinlangStyle()
     }
     kotlinGradle {
-        target("*.gradle.kts", "*/*.gradle.kts")
+        target("*.gradle.kts", "*/*.gradle.kts", "consumer/*/*.gradle.kts")
         ktfmt(libs.versions.ktfmt.get()).kotlinlangStyle()
     }
 }
+
+// An included build would use the project in place of the published artifact
+val checkConsumer =
+    tasks.register<GradleBuild>("checkConsumer") {
+        dependsOn(":moneyer:publishAllPublicationsToBuildRepository")
+        dir = file("consumer")
+        tasks = listOf("check")
+    }
+
+tasks.check { dependsOn(checkConsumer) }

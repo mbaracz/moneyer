@@ -6,9 +6,21 @@ import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
+    `maven-publish`
 }
 
 group = "pl.mbaracz"
+
+version = libs.versions.moneyer.get()
+
+publishing {
+    repositories {
+        maven {
+            name = "build"
+            url = uri(layout.buildDirectory.dir("repository"))
+        }
+    }
+}
 
 kotlin {
     explicitApi()
