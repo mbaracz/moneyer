@@ -1,9 +1,9 @@
 [versions]
-kotlin = "2.4.0"
-kotlinx-serialization = "1.11.0"
-ktfmt = "0.63"
+kotlin = "2.5.0"
+kotlinx-serialization = "1.13.0"
+ktfmt = "0.65"
 moneyer = "1.0.0"
-spotless = "8.6.0"
+spotless = "8.12.0"
 
 [libraries]
 kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }

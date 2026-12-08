@@ -103,7 +103,7 @@ private fun Currency<*>.readMinorUnits(amount: String): Long {
     val found = amount.substringAfter('.', missingDelimiterValue = "").length
     if (found != fractionDigits) {
         throw SerializationException(
-            "$code has $fractionDigits fraction digits, but \"$amount\" has $found"
+            "$code has $fractionDigits fraction digits, but \"$amount\" has $found",
         )
     }
 

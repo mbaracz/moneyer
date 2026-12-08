@@ -42,6 +42,6 @@ public fun <C : Currency<C>> Currency<C>.ofBigDecimal(
     return ofMinorUnits(
         multiplyByDecimal(minorUnitsPerMajor(), writable.toPlainString(), rounding) {
             "$amount $code in minor units"
-        }
+        },
     )
 }

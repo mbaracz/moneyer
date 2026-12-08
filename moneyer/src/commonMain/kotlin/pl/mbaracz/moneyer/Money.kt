@@ -277,7 +277,7 @@ public fun <C : Currency<C>> Currency<C>.parse(amount: String, rounding: Roundin
     ofMinorUnits(
         multiplyByDecimal(minorUnitsPerMajor(), amount, rounding) {
             "$amount $code in minor units"
-        }
+        },
     )
 
 /**

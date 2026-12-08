@@ -1,6 +1,8 @@
-@file:OptIn(ExperimentalAbiValidation::class)
+@file:OptIn(ExperimentalAbiValidation::class, ExperimentalKotlinGradlePluginApi::class)
 
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
@@ -27,10 +29,10 @@ kotlin {
 
     abiValidation()
 
-    compilerOptions {
-        allWarningsAsErrors = true
-        freeCompilerArgs.add("-Xreturn-value-checker=full")
-    }
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Full
+
+    compilerOptions { allWarningsAsErrors = true }
 
     jvm {
         compilerOptions {

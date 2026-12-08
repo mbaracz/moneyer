@@ -43,7 +43,7 @@ private fun compile(statement: String): Compilation {
                 $statement
             }
             """
-                .trimIndent()
+                .trimIndent(),
         )
 
         val output = ByteArrayOutputStream()

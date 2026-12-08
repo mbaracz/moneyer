@@ -9,7 +9,7 @@ class MixedCurrenciesTest {
         assertDoesNotCompile("val total = USD(10) + EUR(5)", "Money<EUR>", "Money<USD>")
     }
 
-    // Kotlin 2.4.0 gives a library no way to reject it
+    // Kotlin 2.5.0 gives a library no way to reject it
     @Test
     fun equalityAcrossCurrenciesCompiles() {
         assertCompiles("val same = USD(10) == EUR(10)")
@@ -41,13 +41,17 @@ class MixedCurrenciesTest {
         assertCompiles("val sorted = listOf(USD(10), USD(5)).sorted()")
         assertDoesNotCompile(
             "val sorted = listOf(USD(10), EUR(5)).sorted()",
+            "sorted",
             "receiver type mismatch",
+            "Money<out Currency<*>>",
         )
 
         assertCompiles("val largest = listOf(USD(10), USD(5)).max()")
         assertDoesNotCompile(
             "val largest = listOf(USD(10), EUR(5)).max()",
+            "max",
             "receiver type mismatch",
+            "Money<out Currency<*>>",
         )
     }
 
@@ -123,18 +127,22 @@ class MixedCurrenciesTest {
         assertCompiles("val total = listOf(USD(10), USD(5)).sum(USD)")
         assertDoesNotCompile(
             "val total = listOf(USD(10), EUR(5)).sum(USD)",
+            "sum(currency",
             "receiver type mismatch",
+            "Money<out Currency<*>>",
         )
     }
 
     @Test
     fun summingUntypedMoneyDoesNotCompile() {
         assertCompiles(
-            "val prices: List<Money<USD>> = listOf(USD(10)); val total = prices.sum(USD)"
+            "val prices: List<Money<USD>> = listOf(USD(10)); val total = prices.sum(USD)",
         )
         assertDoesNotCompile(
             "val prices: List<Money<*>> = listOf(USD(10)); val total = prices.sum(USD)",
+            "sum(currency",
             "receiver type mismatch",
+            "Money<*>",
         )
     }
 }

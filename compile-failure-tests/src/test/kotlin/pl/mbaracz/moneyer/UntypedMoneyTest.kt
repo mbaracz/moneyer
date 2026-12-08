@@ -52,7 +52,7 @@ class UntypedMoneyTest {
     fun groupingUntypedMoneyByCurrencyCompiles() {
         assertCompiles(
             "fun group(rows: List<Money<*>>): Map<Currency<*>, List<Money<*>>> = " +
-                "rows.groupBy { it.currency }"
+                "rows.groupBy { it.currency }",
         )
     }
 

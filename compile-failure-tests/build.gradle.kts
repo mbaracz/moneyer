@@ -1,10 +1,15 @@
+@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
+
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
+
 plugins { alias(libs.plugins.kotlin.jvm) }
 
 kotlin {
-    compilerOptions {
-        allWarningsAsErrors = true
-        freeCompilerArgs.add("-Xreturn-value-checker=full")
-    }
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Full
+
+    compilerOptions { allWarningsAsErrors = true }
 }
 
 dependencies {

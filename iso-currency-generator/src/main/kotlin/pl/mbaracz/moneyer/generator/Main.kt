@@ -36,7 +36,7 @@ private fun kotlinSource(data: IsoData): String = buildString {
         public val isoCurrencies: CurrencySet =
             CurrencySet(
         """
-            .trimIndent()
+            .trimIndent(),
     )
 
     for (currency in currencies) appendLine("        ${currency.code},")
@@ -48,7 +48,7 @@ private fun kotlinSource(data: IsoData): String = buildString {
         // A generated serializer would be created in the static initializer of the object.
         // The object would then fail to load on a JVM classpath without kotlinx-serialization
         """
-            .trimIndent()
+            .trimIndent(),
     )
 
     for (currency in currencies) {
@@ -89,12 +89,12 @@ private fun documentation(data: IsoData): String = buildString {
         | Code | Name | Withdrawn | Fraction digits | Source of the fraction digits |
         |---|---|---|---|---|
         """
-            .trimIndent()
+            .trimIndent(),
     )
 
     for ((code, name, digits, withdrawal) in data.withdrawn) {
         appendLine(
-            "| $code | $name | ${withdrawal?.month} | $digits | ${withdrawal?.fractionDigitsSource} |"
+            "| $code | $name | ${withdrawal?.month} | $digits | ${withdrawal?.fractionDigitsSource} |",
         )
     }
 
@@ -108,7 +108,7 @@ private fun documentation(data: IsoData): String = buildString {
         | Code | Name | Listed for |
         |---|---|---|
         """
-            .trimIndent()
+            .trimIndent(),
     )
 
     for ((code, name, entity) in data.leftOut) appendLine("| ${code ?: "none"} | $name | $entity |")

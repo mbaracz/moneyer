@@ -1,5 +1,3 @@
-@file:OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
-
 package pl.mbaracz.moneyer
 
 import kotlinx.serialization.KSerializer
@@ -40,7 +38,7 @@ internal object UntypedCurrencySerializer : KSerializer<Currency<*>> {
     override fun deserialize(decoder: Decoder): Currency<*> =
         throw SerializationException(
             "A currency of unknown type cannot be read. " +
-                "Read its code as a String and look it up in a CurrencySet"
+                "Read its code as a String and look it up in a CurrencySet",
         )
 }
 
@@ -54,7 +52,7 @@ internal fun SerializersModule.currencyWithCode(code: String): Currency<*> {
         serializer?.currencies
             ?: throw SerializationException(
                 "Reading untyped money needs a currency set in the format, " +
-                    "as in Json { serializersModule = currencies.serializersModule() }"
+                    "as in Json { serializersModule = currencies.serializersModule() }",
             )
 
     return currencies[code]
