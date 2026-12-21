@@ -49,6 +49,7 @@ internal constructor(
      *
      * @throws ArithmeticException if the sum does not fit
      * @throws IllegalArgumentException if the currencies share a type and are not equal
+     * @sample pl.mbaracz.moneyer.MoneySamples.plus
      */
     public operator fun plus(other: Money<C>): Money<C> {
         requireCurrencyOf(other)
@@ -62,6 +63,7 @@ internal constructor(
      *
      * @throws ArithmeticException if the difference does not fit
      * @throws IllegalArgumentException if the currencies share a type and are not equal
+     * @sample pl.mbaracz.moneyer.MoneySamples.minus
      */
     public operator fun minus(other: Money<C>): Money<C> {
         requireCurrencyOf(other)
@@ -80,6 +82,7 @@ internal constructor(
      * Returns the amount multiplied by a whole number.
      *
      * @throws ArithmeticException if the product does not fit
+     * @sample pl.mbaracz.moneyer.MoneySamples.times
      */
     public operator fun times(factor: Int): Money<C> = times(factor.toLong())
 
@@ -87,6 +90,7 @@ internal constructor(
      * Returns the amount multiplied by a whole number.
      *
      * @throws ArithmeticException if the product does not fit
+     * @sample pl.mbaracz.moneyer.MoneySamples.times
      */
     public operator fun times(factor: Long): Money<C> =
         Money(multiplyExact(minorUnits, factor), currency)
@@ -103,6 +107,7 @@ internal constructor(
      * @throws ArithmeticException if the rounded result does not fit, or if [rounding] is
      *   [Rounding.Unnecessary] and the result is not exact
      * @throws IllegalArgumentException if [denominator] is zero
+     * @sample pl.mbaracz.moneyer.MoneySamples.multiplyByFraction
      */
     public fun multiply(numerator: Long, denominator: Long, rounding: Rounding): Money<C> =
         Money(multiplyByFraction(minorUnits, numerator, denominator, rounding), currency)
@@ -119,6 +124,7 @@ internal constructor(
      * @throws IllegalArgumentException if [factor] is malformed
      * @throws ArithmeticException if the rounded result does not fit, or if [rounding] is
      *   [Rounding.Unnecessary] and the result is not exact
+     * @sample pl.mbaracz.moneyer.MoneySamples.multiplyByDecimal
      */
     public fun multiply(factor: String, rounding: Rounding): Money<C> =
         Money(multiplyByDecimal(minorUnits, factor, rounding) { "$minorUnits * $factor" }, currency)
@@ -139,6 +145,7 @@ internal constructor(
      *   [Rounding.Unnecessary] and the result is not exact
      * @throws IllegalArgumentException if the currency of the amount and the source of [rate] share
      *   a type and are not equal
+     * @sample pl.mbaracz.moneyer.MoneySamples.convert
      */
     public fun <T : Currency<T>> convert(rate: Rate<C, T>, rounding: Rounding): Money<T> =
         rate.convert(minorUnits, currency, rounding)
@@ -164,6 +171,7 @@ internal constructor(
      * @throws IllegalArgumentException if [weights] is empty, has a negative weight or has only
      *   zeros
      * @throws ArithmeticException if the sum of [weights] does not fit in a [Long]
+     * @sample pl.mbaracz.moneyer.MoneySamples.allocate
      */
     public fun allocate(weights: List<Long>): List<Money<C>> =
         allocateByWeights(minorUnits, weights.toLongArray()).map { Money(it, currency) }
@@ -172,6 +180,7 @@ internal constructor(
      * Compares two amounts of one currency by their minor units.
      *
      * @throws IllegalArgumentException if the currencies are not equal
+     * @sample pl.mbaracz.moneyer.MoneySamples.compare
      */
     override fun compareTo(other: Money<C>): Int {
         requireCurrencyOf(other)
@@ -182,6 +191,8 @@ internal constructor(
      * Returns the amount as typed money in [currency], or `null` if it is in a different currency.
      *
      * Currencies with one code and different fraction digits are different.
+     *
+     * @sample pl.mbaracz.moneyer.MoneySamples.asOrNull
      */
     public fun <T : Currency<T>> asOrNull(currency: T): Money<T>? =
         if (this.currency == currency) Money(minorUnits, currency) else null
@@ -232,6 +243,7 @@ internal constructor(
  * Creates money from whole major units, so `USD(10)` is ten dollars.
  *
  * @throws ArithmeticException if the amount does not fit
+ * @sample pl.mbaracz.moneyer.MoneySamples.wholeUnits
  */
 public operator fun <C : Currency<C>> C.invoke(majorUnits: Int): Money<C> =
     invoke(majorUnits.toLong())
@@ -240,6 +252,7 @@ public operator fun <C : Currency<C>> C.invoke(majorUnits: Int): Money<C> =
  * Creates money from whole major units, so `USD(10L)` is ten dollars.
  *
  * @throws ArithmeticException if the amount does not fit
+ * @sample pl.mbaracz.moneyer.MoneySamples.wholeUnits
  */
 public operator fun <C : Currency<C>> C.invoke(majorUnits: Long): Money<C> =
     Money(multiplyExact(majorUnits, minorUnitsPerMajor()), this)
@@ -248,6 +261,8 @@ public operator fun <C : Currency<C>> C.invoke(majorUnits: Long): Money<C> =
  * Creates money from a count of minor units, so `USD.ofMinorUnits(1050)` is 10.50 dollars.
  *
  * For a currency of unknown type, such as one found in a [CurrencySet], the money is untyped.
+ *
+ * @sample pl.mbaracz.moneyer.MoneySamples.minorUnits
  */
 // Declared on Currency<C>, because an extension on C does not apply to Currency<*>
 public fun <C : Currency<C>> Currency<C>.ofMinorUnits(minorUnits: Long): Money<C> {
@@ -272,6 +287,7 @@ public fun <C : Currency<C>> Currency<C>.ofMinorUnits(minorUnits: Long): Money<C
  * @throws IllegalArgumentException if [amount] is malformed
  * @throws ArithmeticException if the rounded amount does not fit, or if [rounding] is
  *   [Rounding.Unnecessary] and the amount is not a whole number of minor units
+ * @sample pl.mbaracz.moneyer.MoneySamples.parse
  */
 public fun <C : Currency<C>> Currency<C>.parse(amount: String, rounding: Rounding): Money<C> =
     ofMinorUnits(
@@ -283,6 +299,8 @@ public fun <C : Currency<C>> Currency<C>.parse(amount: String, rounding: Roundin
 /**
  * Creates money from a decimal string as [parse] does, or returns `null` for every input that
  * [parse] rejects.
+ *
+ * @sample pl.mbaracz.moneyer.MoneySamples.parseOrNull
  */
 public fun <C : Currency<C>> Currency<C>.parseOrNull(
     amount: String,
@@ -310,6 +328,7 @@ internal fun Currency<*>.minorUnitsPerMajor(): Long {
  * @throws ArithmeticException if a running total does not fit, even if the final total would
  * @throws IllegalArgumentException if an amount has a currency that shares a type with [currency]
  *   and is not equal to it
+ * @sample pl.mbaracz.moneyer.MoneySamples.sum
  */
 public fun <C : Currency<C>> Iterable<Money<C>>.sum(currency: C): Money<C> =
     fold(currency(0)) { total, money -> total + money }

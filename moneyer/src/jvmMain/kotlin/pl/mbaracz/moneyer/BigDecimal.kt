@@ -9,6 +9,8 @@ private const val MAX_EXPONENT = 19
 /**
  * Returns the amount in major units, with the fraction digits of the currency as the scale, so
  * `USD(10).toBigDecimal()` is `10.00`.
+ *
+ * @sample pl.mbaracz.moneyer.BigDecimalSamples.toBigDecimal
  */
 public fun Money<*>.toBigDecimal(): BigDecimal = BigDecimal(toDecimalString())
 
@@ -23,6 +25,7 @@ public fun Money<*>.toBigDecimal(): BigDecimal = BigDecimal(toDecimalString())
  *
  * @throws ArithmeticException if the rounded amount does not fit, or if [rounding] is
  *   [Rounding.Unnecessary] and the amount is not a whole number of minor units
+ * @sample pl.mbaracz.moneyer.BigDecimalSamples.ofBigDecimal
  */
 public fun <C : Currency<C>> Currency<C>.ofBigDecimal(
     amount: BigDecimal,

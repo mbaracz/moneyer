@@ -22,6 +22,7 @@ private const val MAX_FRACTION_DIGITS = 18
  *   from 0 to 18
  * @throws IllegalArgumentException if [code] is empty or contains whitespace, or if
  *   [fractionDigits] is outside 0 to 18
+ * @sample pl.mbaracz.moneyer.CurrencySamples.customCurrency
  */
 @Serializable(with = UntypedCurrencySerializer::class)
 public abstract class Currency<Self : Currency<Self>>(

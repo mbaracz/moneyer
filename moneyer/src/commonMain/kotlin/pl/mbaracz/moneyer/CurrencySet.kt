@@ -12,16 +12,22 @@ public class CurrencySet private constructor(private val byCode: Map<String, Cur
      * Repeating a currency has no effect.
      *
      * @throws IllegalArgumentException if two different currencies have one code
+     * @sample pl.mbaracz.moneyer.CurrencySamples.createSet
      */
     public constructor(vararg currencies: Currency<*>) : this(indexByCode(currencies.asList()))
 
-    /** Returns the currency with this exact [code], or `null` if the set has none. */
+    /**
+     * Returns the currency with this exact [code], or `null` if the set has none.
+     *
+     * @sample pl.mbaracz.moneyer.CurrencySamples.findByCode
+     */
     public operator fun get(code: String): Currency<*>? = byCode[code]
 
     /**
      * Returns a set with the currencies of both sets.
      *
      * @throws IllegalArgumentException if the sets have different currencies with one code
+     * @sample pl.mbaracz.moneyer.CurrencySamples.combineSets
      */
     public operator fun plus(other: CurrencySet): CurrencySet =
         CurrencySet(indexByCode(byCode.values + other.byCode.values))

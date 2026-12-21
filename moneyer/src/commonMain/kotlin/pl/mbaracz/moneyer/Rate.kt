@@ -16,6 +16,7 @@ public class Rate<A : Currency<A>, B : Currency<B>>
  * 4617/5000 of a euro.
  *
  * @throws IllegalArgumentException if [numerator] or [denominator] is zero or negative
+ * @sample pl.mbaracz.moneyer.RateSamples.fromFraction
  */
 public constructor(
     private val source: A,
@@ -47,6 +48,7 @@ public constructor(
      * @throws IllegalArgumentException if [decimal] is malformed, zero or negative
      * @throws ArithmeticException if [decimal] has more than 18 digits after the point, or if all
      *   its digits, read as one whole number, do not fit in a [Long]
+     * @sample pl.mbaracz.moneyer.RateSamples.fromDecimal
      */
     public constructor(
         source: A,
@@ -76,6 +78,7 @@ public constructor(
      *   terms, does not fit in a [Long]
      * @throws IllegalArgumentException if the target of this rate and the source of [next] share a
      *   type and are not equal
+     * @sample pl.mbaracz.moneyer.RateSamples.compose
      */
     public operator fun <C : Currency<C>> times(next: Rate<B, C>): Rate<A, C> {
         next.requireSource(target)
@@ -117,7 +120,11 @@ public constructor(
         }
     }
 
-    /** Returns the exact rate in the opposite direction. */
+    /**
+     * Returns the exact rate in the opposite direction.
+     *
+     * @sample pl.mbaracz.moneyer.RateSamples.inverse
+     */
     public fun inverse(): Rate<B, A> = Rate(target, source, denominator, numerator)
 
     /** Returns `true` if [other] is a rate with an equal fraction and equal currencies. */

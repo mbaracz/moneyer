@@ -16,6 +16,8 @@ import kotlinx.serialization.modules.SerializersModule
  * [SerializationException].
  *
  * Typed money, and writing of any money, need no module.
+ *
+ * @sample pl.mbaracz.moneyer.CurrencySamples.serializersModule
  */
 public fun CurrencySet.serializersModule(): SerializersModule = SerializersModule {
     contextual(Currency::class, CurrencySetSerializer(this@serializersModule))

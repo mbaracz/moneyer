@@ -23,6 +23,8 @@ import kotlinx.serialization.encoding.Encoder
  *
  * Without the two declarations, a field of type `Money<Points>` does not compile. The compiler then
  * suggests `@Contextual`, which does not help.
+ *
+ * @sample pl.mbaracz.moneyer.CurrencySamples.serializableCurrency
  */
 public abstract class CurrencySerializer<C : Currency<C>>(internal val currency: C) :
     KSerializer<C> {
