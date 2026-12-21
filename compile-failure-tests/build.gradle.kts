@@ -17,3 +17,9 @@ dependencies {
     testImplementation(kotlin("test"))
     testImplementation(libs.kotlin.compiler.embeddable)
 }
+
+// Undeclared, a change to the README would leave the tests up to date
+tasks.test {
+    inputs.file("../README.md")
+    systemProperty("moneyer.dependency", libs.moneyer.get().toString())
+}

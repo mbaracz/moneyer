@@ -2,6 +2,8 @@ package pl.mbaracz.moneyer
 
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
+import java.net.URLClassLoader
+import java.nio.file.Path
 import kotlin.io.path.createTempDirectory
 import kotlin.io.path.writeText
 import kotlin.test.assertEquals
@@ -29,8 +31,32 @@ fun assertDoesNotCompile(statement: String, vararg fragments: String) {
     )
 }
 
+/** Compiles and runs [statement], and returns the lines that it printed. */
+fun linesPrintedBy(statement: String): List<String> {
+    val printed = ByteArrayOutputStream()
+
+    val compilation =
+        compile(statement) { classes ->
+            val console = System.out
+
+            System.setOut(PrintStream(printed, true, Charsets.UTF_8))
+
+            try {
+                URLClassLoader(arrayOf(classes.toUri().toURL())).use {
+                    it.loadClass("SnippetKt").getMethod("snippet").invoke(null)
+                }
+            } finally {
+                System.setOut(console)
+            }
+        }
+
+    assertEquals(ExitCode.OK, compilation.exitCode, compilation.output)
+
+    return printed.toString(Charsets.UTF_8).trimEnd().lines()
+}
+
 /** Compiles [statement] against the library on the test classpath. */
-private fun compile(statement: String): Compilation {
+private fun compile(statement: String, onSuccess: (Path) -> Unit = {}): Compilation {
     val directory = createTempDirectory("snippet")
 
     try {
@@ -46,6 +72,7 @@ private fun compile(statement: String): Compilation {
                 .trimIndent(),
         )
 
+        val classes = directory.resolve("classes")
         val output = ByteArrayOutputStream()
         val exitCode =
             K2JVMCompiler()
@@ -56,9 +83,11 @@ private fun compile(statement: String): Compilation {
                     "-classpath",
                     System.getProperty("java.class.path"),
                     "-d",
-                    directory.resolve("classes").toString(),
+                    classes.toString(),
                     source.toString(),
                 )
+
+        if (exitCode == ExitCode.OK) onSuccess(classes)
 
         return Compilation(exitCode, output.toString(Charsets.UTF_8))
     } finally {
