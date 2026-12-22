@@ -62,7 +62,13 @@ On the JVM, `USD.ofBigDecimal(amount, rounding)` creates money and `toBigDecimal
 
 ### JSON
 
-With kotlinx-serialization, a field of type `Money<USD>` needs no annotation and is written as `{"amount":"10.00","currency":"USD"}`. Reading `Money<*>` needs a list of currencies: `Json { serializersModule = isoCurrencies.serializersModule() }`. A custom currency needs a serializer that extends `CurrencySerializer`.
+With kotlinx-serialization, a field of type `Money<USD>` needs no annotation and is written as `{"amount":"10.00","currency":"USD"}`. Reading `Money<*>` needs a list of currencies: `Json { serializersModule = isoCurrencies.serializersModule() }`. A custom currency needs [a serializer](docs/database-and-json.md#your-own-currency).
+
+## Guides
+
+- [Money in a database and in JSON](docs/database-and-json.md)
+- [Rounding and splitting](docs/rounding.md)
+- [Exchange rates](docs/rates.md)
 
 ## When not to use it
 

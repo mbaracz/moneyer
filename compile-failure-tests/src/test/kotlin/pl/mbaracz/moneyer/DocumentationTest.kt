@@ -10,9 +10,10 @@ import kotlin.text.RegexOption.DOT_MATCHES_ALL
 class DocumentationTest {
     @Test
     fun examplesDoWhatTheirCommentsSay() {
+        val pages = File("../docs").walk().filter { it.extension == "md" } + File("../README.md")
         val examples =
-            Regex("```kotlin\n(.*?)```", DOT_MATCHES_ALL)
-                .findAll(File("../README.md").readText())
+            pages
+                .flatMap { Regex("```kotlin\n(.*?)```", DOT_MATCHES_ALL).findAll(it.readText()) }
                 .map { it.groupValues[1] }
                 .toList()
 
@@ -32,6 +33,7 @@ class DocumentationTest {
                     assertEquals(
                         printed.map { it.groupValues[1] }.toList(),
                         linesPrintedBy(example),
+                        example,
                     )
                 }
             }

@@ -1,5 +1,6 @@
 [versions]
 dokka = "2.3.1"
+h2 = "2.6.260"
 kotlin = "2.5.0"
 kotlinx-serialization = "1.13.0"
 ktfmt = "0.65"
@@ -7,7 +8,9 @@ moneyer = "1.0.0"
 spotless = "8.12.0"
 
 [libraries]
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
 kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
+kotlin-serialization-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable", version.ref = "kotlin" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 moneyer = { module = "pl.mbaracz:moneyer", version.ref = "moneyer" }
