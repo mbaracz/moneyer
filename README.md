@@ -82,6 +82,6 @@ With kotlinx-serialization, a field of type `Money<USD>` needs no annotation and
 
 ## Platforms
 
-JVM 8 and newer, JS, Wasm, Linux, Windows, macOS, iOS, tvOS and watchOS. The tests run on the JVM, on Linux x64, and on Node.js for JS and Wasm. The other targets are compiled, but their tests have not been run yet.
+JVM 8 and newer, JS, Wasm, Linux, Windows, macOS, iOS, tvOS and watchOS. The tests run on the JVM, Linux x64, Windows, macOS, the iOS, tvOS and watchOS simulators, and on Node.js for JS and Wasm. Linux ARM64, the iOS simulator for Intel Macs and physical Apple devices are only compiled.
 
 The library is built with Kotlin 2.5.0, and older compilers are not tested. On the JVM it depends only on the Kotlin standard library.
