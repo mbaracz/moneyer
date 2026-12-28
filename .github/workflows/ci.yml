@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      # The results of the other systems are needed even when one fails
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            tasks: check
+          # The Apple tests, except iosX64, whose tests do not run on Apple silicon
+          - os: macos-latest
+            tasks: :moneyer:allTests
+          # The tests of mingwX64
+          - os: windows-latest
+            tasks: :moneyer:allTests
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: ./gradlew ${{ matrix.tasks }} --continue
