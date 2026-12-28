@@ -1,23 +1,31 @@
 [versions]
 dokka = "2.3.1"
 h2 = "2.6.260"
+joda-money = "1.0.7"
 kotlin = "2.5.0"
+kotlinx-benchmark = "0.6.0"
 kotlinx-serialization = "1.13.0"
 ktfmt = "0.65"
+moneta = "1.4.5"
 moneyer = "1.0.0"
 spotless = "8.12.0"
 
 [libraries]
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
+joda-money = { module = "org.joda:joda-money", version.ref = "joda-money" }
 kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
 kotlin-serialization-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable", version.ref = "kotlin" }
+kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-runtime", version.ref = "kotlinx-benchmark" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+moneta-core = { module = "org.javamoney.moneta:moneta-core", version.ref = "moneta" }
 moneyer = { module = "pl.mbaracz:moneyer", version.ref = "moneyer" }
 
 [plugins]
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+kotlin-allopen = { id = "org.jetbrains.kotlin.plugin.allopen", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlinx-benchmark = { id = "org.jetbrains.kotlinx.benchmark", version.ref = "kotlinx-benchmark" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

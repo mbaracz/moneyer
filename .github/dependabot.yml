@@ -7,6 +7,10 @@ updates:
       interval: monthly
     commit-message:
       prefix: build
+    ignore:
+      # Joda-Money 2 needs Java 21
+      - dependency-name: org.joda:joda-money
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /

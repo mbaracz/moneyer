@@ -69,6 +69,7 @@ With kotlinx-serialization, a field of type `Money<USD>` needs no annotation and
 - [Money in a database and in JSON](docs/database-and-json.md)
 - [Rounding and splitting](docs/rounding.md)
 - [Exchange rates](docs/rates.md)
+- [Benchmarks](docs/benchmarks.md)
 
 ## When not to use it
 
