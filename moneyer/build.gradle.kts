@@ -1,9 +1,11 @@
 @file:OptIn(ExperimentalAbiValidation::class, ExperimentalKotlinGradlePluginApi::class)
 
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.HasConfigurableKotlinCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 
 plugins {
     alias(libs.plugins.dokka)
@@ -66,6 +68,14 @@ kotlin {
     returnValueCheckerModeForTests = ReturnValueCheckerMode.Full
 
     compilerOptions { allWarningsAsErrors = true }
+
+    targets.configureEach {
+        val isKlib =
+            platformType != KotlinPlatformType.common && platformType != KotlinPlatformType.jvm
+        if (isKlib && this is HasConfigurableKotlinCompilerOptions<*>) {
+            compilerOptions.freeCompilerArgs.add("-Xklib-relative-path-base=$projectDir")
+        }
+    }
 
     jvm {
         compilerOptions {
