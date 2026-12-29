@@ -6,6 +6,7 @@ kotlin = "2.5.0"
 kotlinx-benchmark = "0.6.0"
 kotlinx-serialization = "1.13.0"
 ktfmt = "0.65"
+maven-publish = "0.37.0"
 moneta = "1.4.5"
 moneyer = "1.0.0"
 spotless = "8.12.0"
@@ -28,4 +29,5 @@ kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlinx-benchmark = { id = "org.jetbrains.kotlinx.benchmark", version.ref = "kotlinx-benchmark" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

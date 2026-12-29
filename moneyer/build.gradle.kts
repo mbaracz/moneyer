@@ -9,12 +9,44 @@ plugins {
     alias(libs.plugins.dokka)
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
-    `maven-publish`
+    alias(libs.plugins.maven.publish)
+    signing
 }
 
 group = "pl.mbaracz"
 
 version = libs.versions.moneyer.get()
+
+val repositoryUrl = "https://github.com/mbaracz/moneyer"
+
+mavenPublishing {
+    publishToMavenCentral()
+
+    pom {
+        name = "moneyer"
+        description = "Type-safe money library for Kotlin Multiplatform"
+        url = repositoryUrl
+        licenses {
+            license {
+                name = "Apache-2.0"
+                url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+        }
+        developers {
+            developer {
+                id = "mbaracz"
+                name = "mbaracz"
+            }
+        }
+        scm {
+            url = repositoryUrl
+            connection = "scm:git:$repositoryUrl.git"
+            developerConnection = "scm:git:$repositoryUrl.git"
+        }
+    }
+}
+
+signing { useGpgCmd() }
 
 publishing {
     repositories {
@@ -86,8 +118,43 @@ dokka {
     dokkaSourceSets.named("jvmMain") { samples.from("src/jvmTest/kotlin") }
 }
 
+val checkPublications =
+    tasks.register("checkPublications") {
+        dependsOn("publishAllPublicationsToBuildRepository")
+
+        val version = libs.versions.moneyer.get()
+        val repository = layout.buildDirectory.dir("repository/pl/mbaracz").get().asFile
+        val targets = kotlin.targets.size
+        val artifacts = provider {
+            publishing.publications.withType<MavenPublication>().map { it.artifactId }
+        }
+
+        doLast {
+            check(artifacts.get().size == targets) {
+                "Expected $targets publications, found ${artifacts.get()}"
+            }
+
+            val files = listOf("-sources.jar", "-javadoc.jar", ".module", ".pom")
+            val elements = listOf("name", "description", "url", "licenses", "developers", "scm")
+
+            for (artifact in artifacts.get()) {
+                val path = "$artifact/$version/$artifact-$version"
+                val main = listOf(".jar", ".klib").filter { repository.resolve(path + it).isFile }
+                val missing = files.filterNot { repository.resolve(path + it).isFile }
+                check(main.isNotEmpty() && missing.isEmpty()) {
+                    "$artifact has the main files $main and lacks $missing"
+                }
+
+                val pom = repository.resolve("$path.pom").readText()
+                val absent = elements.filterNot { "\n  <$it>" in pom }
+                check(absent.isEmpty()) { "The POM of $artifact lacks $absent" }
+            }
+        }
+    }
+
 // Without this, `check` skips targets that have no test task, such as iosArm64
 tasks.check {
     dependsOn(kotlin.targets.map { target -> target.compilations.map { it.compileTaskProvider } })
     dependsOn(tasks.dokkaGenerate)
+    dependsOn(checkPublications)
 }
